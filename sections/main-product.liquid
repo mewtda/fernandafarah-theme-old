@@ -249,11 +249,12 @@
               </p>
             {% endif %}
 
+              {%- comment -%} Vídeo flutuante fica fora do <h1> (o script dele o move para o <body>) {%- endcomment -%}
+              {%- render 'mewtda_video' -%}
               <h1 
                 class="{{ product.id }} product-detail__title heading-letter-spacing fs-26 mt-0 mb-10{% if enable_skeleton_loading %} skeleton-loading{% endif %}" 
                 {{ block.shopify_attributes }} 
               >
-              {%- render 'mewtda_video' -%}
               {%- if product.title != blank -%}
                 {{ product.title | escape }}
               {%- else -%}
