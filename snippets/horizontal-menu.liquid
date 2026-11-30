@@ -660,7 +660,8 @@
     });
 
     var container = ul.parentElement;
-    var overflowing = function () { return ul.scrollWidth > container.clientWidth + 1; };
+    var SAFE_GAP = 32; // folga mínima entre o último item (ou "Mais") e os ícones
+    var overflowing = function () { return ul.scrollWidth > container.clientWidth - SAFE_GAP; };
 
     var fit = function () {
       items.forEach(function (li) { li.classList.remove('ff-nav-hidden'); });

@@ -1,0 +1,6 @@
+{%- comment -%}
+  Título de link do rodapé: se estiver todo em MAIÚSCULAS, mostra "Assim";
+  caso contrário respeita o texto como cadastrado (ex.: "Cashback Fernanda Farah").
+{%- endcomment -%}
+{%- assign ff_upper = title | upcase -%}
+{%- if title == ff_upper -%}{{ title | capitalize }}{%- else -%}{{ title }}{%- endif -%}
