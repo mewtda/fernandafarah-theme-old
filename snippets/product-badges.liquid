@@ -157,10 +157,10 @@
     endif
   endif
 
-  assign black_badge = false
+  assign discount_badge = false
   if card_product != blank and type == 'product_item' or card_product != blank and type == 'price_badges'
     if sale
-      assign black_badge = true
+      assign discount_badge = true
     endif
   endif
 
@@ -181,7 +181,7 @@
   or card_product.metafields.custom.custom_product_badge
   or show_new
   or subscription > 0
-  or black_badge
+  or discount_badge
 -%}
   {% if show_product_badges %}
     <div
@@ -197,20 +197,20 @@
       data-show-sold-out="{{ show_sold_out }}"
       data-show-preorder="{{ show_pre_order }}"
     >
-      {%- if black_badge -%}
+      {%- if discount_badge -%}
         {%- liquid
-          assign black_discount = 0
+          assign discount_percent_badge = 0
           if sale
-            assign black_discount = compare_at_price | minus: price | times: 100.0 | divided_by: compare_at_price | round
+            assign discount_percent_badge = compare_at_price | minus: price | times: 100.0 | divided_by: compare_at_price | round
           endif
         -%}
-        <div class="product__badges-black-row align-self-start flex" style="gap: 3px;">
-          {%- if black_discount > 0 -%}
+        <div class="product__badges-discount-row align-self-start flex" style="gap: 3px;">
+          {%- if discount_percent_badge > 0 -%}
             <div
-              class="product__badges-black-discount product__badges-inner px-10 inline-flex content-center subheading_weight text-center lh-normal"
+              class="product__badges-discount product__badges-inner px-10 inline-flex content-center subheading_weight text-center lh-normal"
               style="--badges-color: #ffffff;--badges-bg: #000000;"
             >
-              -{{ black_discount }}%
+              -{{ discount_percent_badge }}%
             </div>
           {%- endif -%}
         </div>

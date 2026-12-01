@@ -324,25 +324,7 @@
           {%- when 'delivery_return' -%}
             {% comment %} delivery return {% endcomment %}
             {%- liquid
-              assign is_black_product = false
-              for v in product.variants
-                if v.compare_at_price > v.price
-                  assign is_black_product = true
-                  break
-                endif
-              endfor
-              unless is_black_product
-                for c in product.collections
-                  if c.handle == 'sale' or c.handle == 'sale-1'
-                    assign is_black_product = true
-                    break
-                  endif
-                endfor
-              endunless
               assign coupon_content = block_st.coupon_content
-              if is_black_product
-                assign coupon_content = blank
-              endif
             -%}
             {%- if block_st.delivery_design == 'compact' -%}
               {%- if block_st.delivery_content != blank

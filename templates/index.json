@@ -72,6 +72,7 @@
         },
         "slider_item_NgPjLx": {
           "type": "slider_item",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/BANNER_DSK.png",
             "image_mobile": "shopify://shop_images/BANNER_MOB.png",
