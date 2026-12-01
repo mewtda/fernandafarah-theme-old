@@ -161,13 +161,6 @@
   if card_product != blank and type == 'product_item' or card_product != blank and type == 'price_badges'
     if sale
       assign black_badge = true
-    else
-      for c in card_product.collections
-        if c.handle == 'sale' or c.handle == 'sale-1'
-          assign black_badge = true
-          break
-        endif
-      endfor
     endif
   endif
 
@@ -212,16 +205,10 @@
           endif
         -%}
         <div class="product__badges-black-row align-self-start flex" style="gap: 3px;">
-          <div
-            class="product__badges-black product__badges-inner px-10 inline-flex content-center subheading_weight text-center lh-normal uppercase"
-            style="--badges-color: #ffffff;--badges-bg: #000000;"
-          >
-            Black
-          </div>
           {%- if black_discount > 0 -%}
             <div
               class="product__badges-black-discount product__badges-inner px-10 inline-flex content-center subheading_weight text-center lh-normal"
-              style="--badges-color: #ffffff;--badges-bg: #b80000;"
+              style="--badges-color: #ffffff;--badges-bg: #000000;"
             >
               -{{ black_discount }}%
             </div>
