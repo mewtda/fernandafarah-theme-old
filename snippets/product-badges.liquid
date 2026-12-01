@@ -157,6 +157,13 @@
     endif
   endif
 
+  assign black_badge = false
+  if card_product != blank and type == 'product_item' or card_product != blank and type == 'price_badges'
+    if sale
+      assign black_badge = true
+    endif
+  endif
+
   assign product_create_at = card_product.created_at | date: '%s'
   assign now_timestamp = 'now' | date: '%s'
   assign diff_seconds = now_timestamp | minus: product_create_at
@@ -174,6 +181,7 @@
   or card_product.metafields.custom.custom_product_badge
   or show_new
   or subscription > 0
+  or black_badge
 -%}
   {% if show_product_badges %}
     <div
@@ -189,6 +197,24 @@
       data-show-sold-out="{{ show_sold_out }}"
       data-show-preorder="{{ show_pre_order }}"
     >
+      {%- if black_badge -%}
+        {%- liquid
+          assign black_discount = 0
+          if sale
+            assign black_discount = compare_at_price | minus: price | times: 100.0 | divided_by: compare_at_price | round
+          endif
+        -%}
+        <div class="product__badges-black-row align-self-start flex" style="gap: 3px;">
+          {%- if black_discount > 0 -%}
+            <div
+              class="product__badges-black-discount product__badges-inner px-10 inline-flex content-center subheading_weight text-center lh-normal"
+              style="--badges-color: #ffffff;--badges-bg: #000000;"
+            >
+              -{{ black_discount }}%
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
       {%- if sale and show_sale and sale_badge_type != 'scrolling' -%}
         <div
           class="product__badges-sale {% if sale_badge_type == 'price' %}product__badges-type-price{% elsif sale_badge_type == 'percent' %}product__badges-type-percent{% endif %} product__badges-inner align-self-start px-10 sale inline-flex content-center subheading_weight text-center lh-normal"

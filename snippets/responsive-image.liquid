@@ -3,7 +3,7 @@
   assign type = type
   assign container = container
   assign image_mobile = image_mobile
-  assign image_alt = image_alt
+  assign image_alt = image_alt | default: image.alt | default: shop.name
   assign colunm = colunm | default: 1
   assign colunm_tablet = colunm | default: 1
   assign colunm_mobile = colunm_mobile | default: 1

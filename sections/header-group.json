@@ -48,8 +48,8 @@
         "auto_rotate": true,
         "change_every": 5,
         "uppercase": true,
-        "font_size": 13,
-        "font_weight": 400,
+        "font_size": 10,
+        "font_weight": 600,
         "letter_spacing": 5,
         "padding_top": 10,
         "padding_bottom": 10
