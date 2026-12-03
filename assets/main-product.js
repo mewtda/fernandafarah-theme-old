@@ -218,17 +218,17 @@ class ProductRecommendations extends SlideSection {
           const html = document.createElement("div");
           html.innerHTML = text;
           const recommendations = html.querySelector("product-recommendations");
-          if (recommendations && recommendations.innerHTML.trim().length) {
-            this.innerHTML = recommendations.innerHTML;
-          }
-          if (recommendations.innerHTML.trim().length === 0) {
-            this.remove();
-            if (document.querySelector(".product-recommendations-heading")) {
-              document
-                .querySelector(".product-recommendations-heading")
-                .remove();
+          if (!recommendations || !recommendations.querySelector(".product-item")) {
+            // Sem recomendações: oculta a seção inteira (título incluído)
+            if (window.ffHideEmptyProductSection) {
+              window.ffHideEmptyProductSection(this);
+            } else {
+              const section = this.closest(".shopify-section");
+              if (section) section.style.display = "none";
             }
+            return;
           }
+          this.innerHTML = recommendations.innerHTML;
         })
         .finally(() => {
           if (this.querySelector(".swiper-wrapper")) {

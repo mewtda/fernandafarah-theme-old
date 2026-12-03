@@ -8165,6 +8165,20 @@ class SlideWithThumbs extends HTMLElement {
 }
 customElements.define('slide-with-thumbs', SlideWithThumbs);
 
+// Oculta a seção inteira (e o divisor logo acima dela) quando não há produtos para mostrar
+function ffHideEmptyProductSection(el) {
+  const section = el.closest('.shopify-section') || el.closest('.section');
+  if (!section) return;
+  section.hidden = true;
+  section.style.display = 'none';
+  const prev = section.previousElementSibling;
+  if (prev && prev.querySelector(':scope > .sec__divider')) {
+    prev.hidden = true;
+    prev.style.display = 'none';
+  }
+}
+window.ffHideEmptyProductSection = ffHideEmptyProductSection;
+
 class ProductRecentlyViewed extends SlideSection {
   constructor() {
     super();
@@ -8180,13 +8194,27 @@ class ProductRecentlyViewed extends SlideSection {
   }
   getStoredProducts(p) {
     const limit = this.dataset?.limit;
+    var productAjaxURL = '';
+
+    // Na página de produto, não lista o próprio produto que está sendo visto
+    const currentProductJson = document.querySelector('[data-product-json]');
+    let currentId = null;
+    try {
+      if (currentProductJson) currentId = String(JSON.parse(currentProductJson.innerHTML).id);
+    } catch (e) {}
+    const ids = (Array.isArray(p) ? p : []).filter((id) => String(id) !== currentId);
+
+    // Sem nada visto ainda: oculta a seção sem buscar
+    if (ids.length === 0) {
+      ffHideEmptyProductSection(this);
+      return;
+    }
 
     if (limit) {
       var query = '';
-      var productAjaxURL = '';
 
-      if (p && p.length > 0) {
-        const sortedIds = p.slice();
+      if (ids.length > 0) {
+        const sortedIds = ids.slice();
         const idsToUse = sortedIds.slice(0, limit);
         query = idsToUse.join('%20OR%20id:');
         productAjaxURL = `&q=id:${query}`;
@@ -8201,14 +8229,13 @@ class ProductRecentlyViewed extends SlideSection {
           'recently-viewed-products'
         );
         if (
-          recentlyViewedProducts &&
-          recentlyViewedProducts.innerHTML.trim().length
+          !recentlyViewedProducts ||
+          !recentlyViewedProducts.querySelector('.product-item')
         ) {
-          this.innerHTML = recentlyViewedProducts.innerHTML;
+          ffHideEmptyProductSection(this);
+          return;
         }
-        if (recentlyViewedProducts.innerHTML.trim().length === 0) {
-          this.remove();
-        }
+        this.innerHTML = recentlyViewedProducts.innerHTML;
       })
       .finally(() => {
         if (this.querySelector('.swiper-wrapper')) {

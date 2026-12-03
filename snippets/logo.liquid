@@ -11,11 +11,8 @@
   endif
 -%}
 
-{% if request.page_type == 'index' %}
-  <h1 class="my-0 inline-flex align-center">
-{%- endif -%}
 <a
-  class="logo-img no-underline inline-flex align-center{% if request.page_type != 'index' %} h1 my-0{% endif %}"
+  class="logo-img no-underline inline-flex align-center h1 my-0"
   href="{{ routes.root_url }}"
   aria-label="{{ shop_name }}"
   {{ block.shopify_attributes }}
@@ -78,6 +75,3 @@
     <span class="text-logo">{{- shop.name -}}</span>
   {%- endif -%}
 </a>
-{% if request.page_type == 'index' %}
-  </h1>
-{%- endif -%}

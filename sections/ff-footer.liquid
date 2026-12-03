@@ -99,7 +99,33 @@
             <p><a href="mailto:{{ settings.store_email }}">{{ settings.store_email }}</a></p>
           {%- endif -%}
           {%- if s.show_address and settings.store_address != blank -%}
-            <p class="ff-footer__muted">{{ settings.store_address }}</p>
+            {%- liquid
+              # Completa a rua (configuração do tema) com cidade/UF e CEP do endereço cadastrado no admin
+              assign addr_city = ''
+              if shop.address.city != blank
+                unless settings.store_address contains shop.address.city
+                  assign addr_city = shop.address.city
+                  if shop.address.province_code != blank
+                    assign addr_city = addr_city | append: '/' | append: shop.address.province_code
+                  endif
+                endunless
+              endif
+              assign addr_zip = ''
+              if shop.address.zip != blank
+                unless settings.store_address contains shop.address.zip
+                  assign addr_zip = 'CEP ' | append: shop.address.zip
+                endunless
+              endif
+              assign addr_extra = addr_city
+              if addr_city != blank and addr_zip != blank
+                assign addr_extra = addr_extra | append: ' · '
+              endif
+              assign addr_extra = addr_extra | append: addr_zip
+            -%}
+            <p class="ff-footer__muted">
+              {{- settings.store_address -}}
+              {%- if addr_extra != blank -%}<br>{{ addr_extra }}{%- endif -%}
+            </p>
           {%- endif -%}
         </div>
       </details>
