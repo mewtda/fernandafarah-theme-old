@@ -1,0 +1,62 @@
+{%- comment -%}
+  Pré-venda (app ConvertriaCRM). Lê o metafield convertria.pre_venda das variantes e, dentro do form do produto:
+  - mostra "Pré-venda · produção em X dias" acima do botão de comprar (conta no navegador, some depois da data);
+  - manda a propriedade "Pré-venda: chega em DD/MM/AAAA" junto com o item (carrinho, checkout e pedido).
+  Troca ao mudar de variante. Parâmetros: product, section.
+{%- endcomment -%}
+{%- capture pre_venda_entries -%}
+  {%- for v in product.variants -%}
+    {%- assign pv = v.metafields.convertria.pre_venda.value -%}
+    {%- if pv and pv.ativa -%}"{{ v.id }}":{"data":{{ pv.data_chegada | json }},"disponivel":{{ v.available | json }}},{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if pre_venda_entries != blank -%}
+  <input type="hidden" name="properties[Pré-venda]" value="" data-pre-venda-input disabled>
+  <div class="pre-venda-aviso" data-pre-venda hidden>
+    <p data-pre-venda-texto></p>
+  </div>
+  <style>
+    .pre-venda-aviso { margin-bottom: 1.2rem; }
+    .pre-venda-aviso[hidden] { display: none; }
+    .pre-venda-aviso p { margin: 0; padding: 0.8rem 1.2rem; border: 1px solid #000; border-radius: 4px; color: #000;
+      font-weight: 500; font-size: 1.4rem; line-height: 1.5; text-align: center; letter-spacing: 0.02em; }
+  </style>
+  <script>
+    (function () {
+      var variantes = { {{ pre_venda_entries }} };
+      var script = document.currentScript;
+      var form = script && script.closest('form');
+      if (!form) return;
+      var aviso = form.querySelector('[data-pre-venda]');
+      var texto = form.querySelector('[data-pre-venda-texto]');
+      var input = form.querySelector('[data-pre-venda-input]');
+      var pad = function (n) { return String(n).padStart(2, '0'); };
+
+      function info(id) {
+        var v = variantes[id];
+        if (!v || !v.disponivel) return null;
+        var p = v.data.split('-').map(Number);
+        var hoje = new Date();
+        var dias = Math.round((new Date(p[0], p[1] - 1, p[2]) - new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())) / 864e5);
+        if (dias < 0) return null;
+        var quando = dias === 0 ? 'chega hoje' : 'produção em ' + dias + (dias === 1 ? ' dia' : ' dias');
+        return { mensagem: 'Pré-venda · ' + quando, propriedade: 'chega em ' + pad(p[2]) + '/' + pad(p[1]) + '/' + p[0] };
+      }
+
+      function atualizar() {
+        var idInput = form.querySelector('[name="id"]');
+        var i = idInput ? info(idInput.value) : null;
+        aviso.hidden = !i;
+        texto.textContent = i ? i.mensagem : '';
+        input.disabled = !i;
+        input.value = i ? i.propriedade : '';
+      }
+
+      atualizar();
+      setTimeout(atualizar, 300);
+      form.addEventListener('change', function (e) { if (e.target.name === 'id') atualizar(); });
+      document.addEventListener('variant:change', function () { setTimeout(atualizar, 0); });
+      document.addEventListener('change', function (e) { if (e.target.type === 'radio') setTimeout(atualizar, 50); });
+    })();
+  </script>
+{%- endif -%}

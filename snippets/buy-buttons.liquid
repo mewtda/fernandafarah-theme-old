@@ -217,6 +217,8 @@
           {%- endif -%}
           {%- comment -%} ===== FIM AVISO PERSONALIZADO ===== {%- endcomment -%}
 
+          {%- render 'pre-venda', product: product, section: section -%}
+
           <div class="product-form__buttons btn-large flex flex-wrap gap-10">
             <div class="product__submit-form-cart flex flex-wrap gap-10 gap-lg-20 align-center grow-1">
               <label class="btn-text-transform heading-color mb-0 visually-hidden" for="Quantity-{{ section.id }}">
