@@ -1,7 +1,8 @@
 {%- comment -%}
   Pré-venda (app ConvertriaCRM). Lê o metafield convertria.pre_venda das variantes e, dentro do form do produto:
-  - mostra "Pré-venda · produção em X dias" acima do botão de comprar (conta no navegador, some depois da data);
-  - manda a propriedade "Pré-venda: chega em DD/MM/AAAA" junto com o item (carrinho, checkout e pedido).
+  - mostra "Pré Venda: Envio em X dias" acima do botão de comprar (conta no navegador, some depois da data);
+  - manda a propriedade "Pré-venda: Envio em DD/MM/AAAA" junto com o item (carrinho, checkout e pedido).
+  Os textos vêm do metafield da loja convertria.pre_venda_textos (editados no app, aba Configurações).
   Troca ao mudar de variante. Parâmetros: product, section.
 {%- endcomment -%}
 {%- capture pre_venda_entries -%}
@@ -24,6 +25,10 @@
   <script>
     (function () {
       var variantes = { {{ pre_venda_entries }} };
+      var textos = Object.assign(
+        { mensagem: 'Pré Venda: Envio em {dias}', mensagem_hoje: 'Pré Venda: Envio hoje', propriedade: 'Envio em {data}' },
+        {{ shop.metafields.convertria.pre_venda_textos.value | json | default: '{}' }} || {}
+      );
       var script = document.currentScript;
       var form = script && script.closest('form');
       if (!form) return;
@@ -39,8 +44,9 @@
         var hoje = new Date();
         var dias = Math.round((new Date(p[0], p[1] - 1, p[2]) - new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())) / 864e5);
         if (dias < 0) return null;
-        var quando = dias === 0 ? 'chega hoje' : 'produção em ' + dias + (dias === 1 ? ' dia' : ' dias');
-        return { mensagem: 'Pré-venda · ' + quando, propriedade: 'chega em ' + pad(p[2]) + '/' + pad(p[1]) + '/' + p[0] };
+        var mensagem = dias === 0 ? textos.mensagem_hoje : textos.mensagem.replace('{dias}', dias + (dias === 1 ? ' dia' : ' dias'));
+        var data = pad(p[2]) + '/' + pad(p[1]) + '/' + p[0];
+        return { mensagem: mensagem, propriedade: textos.propriedade.replace('{data}', data) };
       }
 
       function atualizar() {
