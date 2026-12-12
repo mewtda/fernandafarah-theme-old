@@ -15,8 +15,8 @@
         "slider_item_JbXYD3": {
           "type": "slider_item",
           "settings": {
-            "image": "shopify://shop_images/BANNER_DSK_3.png",
-            "image_mobile": "shopify://shop_images/BANNER_MOB_3.png",
+            "image": "shopify://shop_images/BANNER_DSK_d1a78242-350a-4ce6-9d27-c93ca012fe87.png",
+            "image_mobile": "shopify://shop_images/BANNER_MOB_37155d01-4c2a-4d8b-89e1-3069a8857b3b.png",
             "mobile_top_spacing": 0,
             "overlay_opacity": 0,
             "slider_effect": "effect_fadeinup",
@@ -24,7 +24,7 @@
             "heading": "",
             "description": "",
             "first_button_label": "",
-            "first_button_link": "shopify://collections/ao-mar",
+            "first_button_link": "shopify://collections/novidades",
             "first_button_style": false,
             "second_button_label": "",
             "second_button_link": "",
@@ -44,8 +44,8 @@
         "slider_item_pULFaf": {
           "type": "slider_item",
           "settings": {
-            "image": "shopify://shop_images/BANNER_DSK_5814370d-2235-4a28-ba24-22aff4030b44.png",
-            "image_mobile": "shopify://shop_images/BANNER_MOB_2.png",
+            "image": "shopify://shop_images/BANNER_DSK_1_0ad5f511-182c-4970-beef-0b6d01229cac.png",
+            "image_mobile": "shopify://shop_images/BANNER_MOB_1_4e6cf3f4-96d5-4035-b2ae-2554c8cb557d.png",
             "mobile_top_spacing": 0,
             "overlay_opacity": 0,
             "slider_effect": "effect_fadeinup",
@@ -53,7 +53,7 @@
             "heading": "",
             "description": "",
             "first_button_label": "",
-            "first_button_link": "shopify://collections/novidades",
+            "first_button_link": "shopify://collections/calcas-copia",
             "first_button_style": false,
             "second_button_label": "",
             "second_button_link": "",
