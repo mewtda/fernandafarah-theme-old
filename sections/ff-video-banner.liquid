@@ -1,0 +1,211 @@
+{%- comment -%}
+  Vídeo banner clicável — um vídeo para o computador e outro para o celular,
+  cada um com sua altura. Só o vídeo do tamanho da tela é baixado.
+  Se nenhum vídeo for escolhido no editor, usa os arquivos padrão em assets/.
+{%- endcomment -%}
+{%- liquid
+  assign st = section.settings
+
+  if st.video_desktop != blank
+    assign source_desktop = st.video_desktop.sources | where: 'format', 'mp4' | first
+    assign src_desktop = source_desktop.url
+  endif
+  if src_desktop == blank and st.video_desktop_asset != blank
+    assign src_desktop = st.video_desktop_asset | asset_url
+  endif
+
+  if st.video_mobile != blank
+    assign source_mobile = st.video_mobile.sources | where: 'format', 'mp4' | first
+    assign src_mobile = source_mobile.url
+  endif
+  if src_mobile == blank and st.video_mobile_asset != blank
+    assign src_mobile = st.video_mobile_asset | asset_url
+  endif
+  if src_mobile == blank
+    assign src_mobile = src_desktop
+  endif
+  if src_desktop == blank
+    assign src_desktop = src_mobile
+  endif
+
+  if st.poster != blank
+    assign poster = st.poster | image_url: width: 1080
+  elsif st.poster_asset != blank
+    assign poster = st.poster_asset | asset_url
+  endif
+
+  assign link = st.link | default: ''
+-%}
+{%- style -%}
+  #shopify-section-{{ section.id }} .ff-vb {
+    --ff-vb-h-mobile: {{ st.mobile_height }}vh;
+    --ff-vb-h-mobile-s: {{ st.mobile_height }}svh;
+    --ff-vb-h-desktop: {{ st.desktop_height }}vh;
+    --ff-vb-w-desktop: {{ st.desktop_video_width }}%;
+    padding-top: {{ st.padding_top }}px;
+    padding-bottom: {{ st.padding_bottom }}px;
+  }
+{%- endstyle -%}
+
+<style>
+  .ff-vb__frame {
+    position: relative; overflow: hidden; display: block;
+    height: var(--ff-vb-h-mobile); background: #e9e5df; color: #fff; text-decoration: none;
+  }
+  .ff-vb__bg {
+    display: none; position: absolute; inset: -40px;
+    background-size: cover; background-position: center;
+    filter: blur(28px) brightness(.85); transform: scale(1.1);
+  }
+  .ff-vb__video {
+    position: relative; display: block; width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+  }
+  .ff-vb__content {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    padding: 0 7% 36px; text-align: center; pointer-events: none;
+  }
+  .ff-vb__heading {
+    margin: 0; color: #fff; font-family: var(--body-font); font-weight: 400;
+    font-size: 13px; letter-spacing: .18em; text-transform: uppercase;
+  }
+  .ff-vb__btn {
+    display: inline-block; padding: 16px 40px; border: 1px solid #fff;
+    color: #fff; font-family: var(--body-font); font-size: 12px; line-height: 1.2;
+    letter-spacing: .18em; text-transform: uppercase; transition: background .3s ease, color .3s ease;
+  }
+  .ff-vb__frame:hover .ff-vb__btn,
+  .ff-vb__frame:focus-visible .ff-vb__btn { background: #fff; color: #000; }
+  .ff-vb__shade {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(to top, rgba(0,0,0,.45), rgba(0,0,0,0) 40%);
+  }
+  @supports (height: 1svh) {
+    .ff-vb__frame { height: var(--ff-vb-h-mobile-s); }
+  }
+  @media (min-width: 750px) {
+    .ff-vb__frame { height: var(--ff-vb-h-desktop); }
+    .ff-vb__content { padding-bottom: 48px; }
+    .ff-vb--contain .ff-vb__bg { display: block; }
+    .ff-vb--contain .ff-vb__video {
+      width: var(--ff-vb-w-desktop); max-width: 100%; margin: 0 auto;
+      object-fit: contain;
+    }
+  }
+</style>
+
+<div class="ff-vb{% if st.desktop_fit == 'contain' %} ff-vb--contain{% endif %}">
+  {%- if link != blank -%}
+    <a class="ff-vb__frame" href="{{ link }}" aria-label="{{ st.aria_label | default: st.button_label | escape }}">
+  {%- else -%}
+    <div class="ff-vb__frame">
+  {%- endif -%}
+    {%- if poster -%}<div class="ff-vb__bg" style="background-image:url('{{ poster }}')" aria-hidden="true"></div>{%- endif -%}
+    <video
+      class="ff-vb__video"
+      data-src-desktop="{{ src_desktop }}"
+      data-src-mobile="{{ src_mobile }}"
+      {% if poster %}poster="{{ poster }}"{% endif %}
+      muted
+      loop
+      playsinline
+      preload="none"
+      aria-hidden="true"
+    ></video>
+    {%- if st.heading != blank or st.button_label != blank -%}
+      <div class="ff-vb__shade"></div>
+      <div class="ff-vb__content">
+        {%- if st.heading != blank -%}<p class="ff-vb__heading">{{ st.heading | escape }}</p>{%- endif -%}
+        {%- if st.button_label != blank -%}<span class="ff-vb__btn">{{ st.button_label | escape }}</span>{%- endif -%}
+      </div>
+    {%- endif -%}
+  {%- if link != blank -%}</a>{%- else -%}</div>{%- endif -%}
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('shopify-section-{{ section.id }}');
+    if (!root) return;
+    var video = root.querySelector('.ff-vb__video');
+    if (!video) return;
+    var mq = window.matchMedia('(min-width: 750px)');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var loaded = false;
+
+    function pick() {
+      return mq.matches ? video.dataset.srcDesktop : video.dataset.srcMobile;
+    }
+    function load() {
+      var src = pick();
+      if (!src || video.getAttribute('src') === src) return;
+      video.setAttribute('src', src);
+      loaded = true;
+      if (!reduce) {
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {});
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            load();
+            if (!reduce && video.paused) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+          } else if (loaded) {
+            video.pause();
+          }
+        });
+      }, { rootMargin: '200px 0px' });
+      io.observe(video);
+    } else {
+      load();
+    }
+
+    var onChange = function () { if (loaded) load(); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Vídeo banner",
+  "tag": "section",
+  "class": "ff-video-banner",
+  "disabled_on": {
+    "groups": ["header", "footer", "custom.overlay"]
+  },
+  "settings": [
+    { "type": "url", "id": "link", "label": "Link ao clicar no vídeo" },
+    { "type": "text", "id": "aria_label", "label": "Rótulo de acessibilidade", "default": "Ver coleção de vestidos" },
+    { "type": "header", "content": "Computador" },
+    { "type": "video", "id": "video_desktop", "label": "Vídeo do computador", "info": "Opcional. Se vazio, usa o arquivo padrão do tema abaixo." },
+    { "type": "text", "id": "video_desktop_asset", "label": "Arquivo padrão (assets) — computador", "default": "ff-video-vestidos-desktop.mp4" },
+    { "type": "range", "id": "desktop_height", "label": "Altura no computador", "min": 40, "max": 100, "step": 5, "unit": "vh", "default": 90 },
+    {
+      "type": "select", "id": "desktop_fit", "label": "Enquadramento no computador", "default": "contain",
+      "options": [
+        { "value": "contain", "label": "Vídeo inteiro com fundo desfocado" },
+        { "value": "cover", "label": "Largura total (corta o vídeo)" }
+      ]
+    },
+    { "type": "range", "id": "desktop_video_width", "label": "Largura do vídeo no computador", "info": "Só no modo \"vídeo inteiro\".", "min": 20, "max": 100, "step": 5, "unit": "%", "default": 100 },
+    { "type": "header", "content": "Celular" },
+    { "type": "video", "id": "video_mobile", "label": "Vídeo do celular", "info": "Opcional. Se vazio, usa o arquivo padrão do tema abaixo." },
+    { "type": "text", "id": "video_mobile_asset", "label": "Arquivo padrão (assets) — celular", "default": "ff-video-vestidos-mobile.mp4" },
+    { "type": "range", "id": "mobile_height", "label": "Altura no celular", "min": 40, "max": 100, "step": 5, "unit": "vh", "default": 85 },
+    { "type": "header", "content": "Capa e texto" },
+    { "type": "image_picker", "id": "poster", "label": "Imagem de capa (enquanto carrega)" },
+    { "type": "text", "id": "poster_asset", "label": "Capa padrão (assets)", "default": "ff-video-vestidos-poster.jpg" },
+    { "type": "text", "id": "heading", "label": "Texto (opcional)" },
+    { "type": "text", "id": "button_label", "label": "Texto do botão (opcional)" },
+    { "type": "header", "content": "Espaçamento" },
+    { "type": "range", "id": "padding_top", "label": "Espaço acima", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "label": "Espaço abaixo", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 0 }
+  ],
+  "presets": [
+    { "name": "Vídeo banner" }
+  ]
+}
+{% endschema %}

@@ -500,6 +500,24 @@
         "reset_spacing": false
       }
     },
+    "ff_video_banner_vestidos": {
+      "type": "ff-video-banner",
+      "settings": {
+        "link": "shopify://collections/vestidos-1",
+        "aria_label": "Ver coleção de vestidos",
+        "video_desktop_asset": "ff-video-vestidos-desktop.mp4",
+        "desktop_height": 90,
+        "desktop_fit": "contain",
+        "desktop_video_width": 100,
+        "video_mobile_asset": "ff-video-vestidos-mobile.mp4",
+        "mobile_height": 85,
+        "poster_asset": "ff-video-vestidos-poster.jpg",
+        "heading": "",
+        "button_label": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
     "products_carousel_ctPF6C": {
       "type": "products-carousel",
       "custom_css": [
@@ -757,6 +775,7 @@
     "collection_packery_6GNcrw",
     "collection_list_VmEYkJ",
     "products_carousel_ctPF6C",
+    "ff_video_banner_vestidos",
     "1776133405c4c16561",
     "product_testimonials_DyerjT",
     "vertical_scrolling_gallery_JN6JWy"
