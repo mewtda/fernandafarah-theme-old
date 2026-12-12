@@ -45,7 +45,7 @@
           "type": "slider_item",
           "settings": {
             "image": "shopify://shop_images/BANNER_DSK_1_0ad5f511-182c-4970-beef-0b6d01229cac.png",
-            "image_mobile": "shopify://shop_images/BANNER_MOB_1_4e6cf3f4-96d5-4035-b2ae-2554c8cb557d.png",
+            "image_mobile": "shopify://shop_images/BANNER_MOB_2_2ae05032-cb30-451f-9b52-fbfdd6d36f81.png",
             "mobile_top_spacing": 0,
             "overlay_opacity": 0,
             "slider_effect": "effect_fadeinup",
@@ -500,24 +500,6 @@
         "reset_spacing": false
       }
     },
-    "ff_video_banner_vestidos": {
-      "type": "ff-video-banner",
-      "settings": {
-        "link": "shopify://collections/vestidos-1",
-        "aria_label": "Ver coleção de vestidos",
-        "video_desktop_asset": "ff-video-vestidos-desktop.mp4",
-        "desktop_height": 90,
-        "desktop_fit": "contain",
-        "desktop_video_width": 100,
-        "video_mobile_asset": "ff-video-vestidos-mobile.mp4",
-        "mobile_height": 85,
-        "poster_asset": "ff-video-vestidos-poster.jpg",
-        "heading": "",
-        "button_label": "",
-        "padding_top": 15,
-        "padding_bottom": 15
-      }
-    },
     "products_carousel_ctPF6C": {
       "type": "products-carousel",
       "custom_css": [
@@ -556,6 +538,24 @@
         "padding_top": 0,
         "padding_bottom": 0,
         "reset_spacing": false
+      }
+    },
+    "ff_video_banner_vestidos": {
+      "type": "ff-video-banner",
+      "settings": {
+        "link": "shopify://collections/vestidos-1",
+        "aria_label": "Ver coleção de vestidos",
+        "video_desktop_asset": "ff-video-vestidos-desktop.mp4",
+        "desktop_height": 90,
+        "desktop_fit": "contain",
+        "desktop_video_width": 100,
+        "video_mobile_asset": "ff-video-vestidos-mobile.mp4",
+        "mobile_height": 85,
+        "poster_asset": "ff-video-vestidos-poster.jpg",
+        "heading": "",
+        "button_label": "",
+        "padding_top": 15,
+        "padding_bottom": 15
       }
     },
     "1776133405c4c16561": {
