@@ -514,8 +514,8 @@
         "poster_asset": "ff-video-vestidos-poster.jpg",
         "heading": "",
         "button_label": "",
-        "padding_top": 0,
-        "padding_bottom": 0
+        "padding_top": 15,
+        "padding_bottom": 15
       }
     },
     "products_carousel_ctPF6C": {
