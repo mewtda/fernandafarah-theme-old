@@ -371,7 +371,7 @@ quick-add-sizes.qas--inline .qas__size[disabled] { opacity: .55; text-decoration
 /* Header mobile estilo Oasis: menu + busca à esquerda, logo central, conta/favoritos/sacola à direita */
 @media (max-width: 1024px) {
   .section-header header-inner { position: relative; }
-  .section-header .header__action .header_search { position: absolute; left: 52px; top: 50%; transform: translateY(-50%); }
+  .section-header .header__action .header_search { position: absolute; left: 38px; top: 50%; transform: translateY(-50%); }
   .section-header .header__action .header_account,
   .section-header .header__action .header__wishlist { display: block !important; }
   .section-header .header__action > div > a, .section-header .header__action > div > button { width: 34px !important; }
