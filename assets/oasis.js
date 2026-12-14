@@ -122,6 +122,12 @@
   if (window.customElements && !customElements.get('oa-card-video')) {
     customElements.define('oa-card-video', class extends HTMLElement {
       connectedCallback() {
+        // o mesmo vídeo costuma estar nas versões de cor do mesmo modelo: mostra só no 1º card
+        var src = this.dataset.src;
+        var dup = Array.prototype.some.call(document.querySelectorAll('oa-card-video'), function (o) {
+          return o !== this && o.dataset.src === src && o.video && !o.hasAttribute('data-dup');
+        }, this);
+        if (dup) { this.setAttribute('data-dup', ''); return; }
         if (!this.video) {
           var root = this.attachShadow({ mode: 'open' });
           root.innerHTML = '<style>:host{display:block}video{width:100%;height:100%;object-fit:cover;display:block}</style><video muted loop playsinline preload="none"></video>';

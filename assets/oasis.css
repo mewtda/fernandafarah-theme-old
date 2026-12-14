@@ -558,3 +558,5 @@ html.open-sidebar .oa-float-filter, html.open-drawer .oa-float-filter { opacity:
 @media (hover: hover) {
   .product-item__wrapper:has(.product__color-swatches:hover) .oa-card-video { opacity: 0; }
 }
+
+oa-card-video[data-dup] { display: none !important; }
