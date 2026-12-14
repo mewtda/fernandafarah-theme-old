@@ -545,3 +545,16 @@ html.open-sidebar .oa-float-filter, html.open-drawer .oa-float-filter { opacity:
   .sec__collection-main .toolbar-sorter select-sorter > span { display: none !important; }
   .sec__collection-main .toolbar-sorter select-sorter label { font-size: 14px; }
 }
+
+
+/* Card com vídeo do produto (metafield custom.video) */
+.product__media { position: relative; }
+.oa-card-video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;
+  opacity: 0; transition: opacity .5s ease; pointer-events: none; background: transparent;
+}
+.oa-card-video.is-playing { opacity: 1; }
+.oa-card-video.is-off { opacity: 0 !important; }
+@media (hover: hover) {
+  .product-item__wrapper:has(.product__color-swatches:hover) .oa-card-video { opacity: 0; }
+}

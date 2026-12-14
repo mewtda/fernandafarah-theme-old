@@ -222,6 +222,16 @@
                   endif
                 -%}
               {% endif %}
+              {%- liquid
+                assign oa_card_videos = card_product.metafields.custom.video.value
+                assign oa_card_video = oa_card_videos | first
+              -%}
+              {%- if oa_card_video != blank and oa_card_video.sources -%}
+                {%- assign oa_vsrc = oa_card_video.sources | where: 'mime_type', 'video/mp4' | first | default: oa_card_video.sources[0] -%}
+                <video class="oa-card-video" muted loop playsinline preload="none" data-src="{{ oa_vsrc.url }}"
+                  {% if card_product.featured_media %}poster="{{ card_product.featured_media | image_url: width: 600 }}"{% endif %}
+                  aria-hidden="true"></video>
+              {%- endif -%}
             </a>
           {%- else -%}
             {% comment %} Case product has no image show placeholder {% endcomment %}
