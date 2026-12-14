@@ -79,8 +79,34 @@
     });
   }
 
+  // Coleção: botão FILTRAR flutuante no canto inferior esquerdo quando a barra sai da tela
+  function initFloatFilter() {
+    var original = document.querySelector('.sec__collection-main btn-filter');
+    var bar = original && (original.closest('.toolbar-products') || original);
+    var old = document.querySelector('.oa-float-filter');
+    if (old) old.remove();
+    if (!original || !('IntersectionObserver' in window)) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'oa-float-filter';
+    btn.setAttribute('aria-label', 'Abrir filtros');
+    btn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4 8h8M6 12h4" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg><span>Filtrar</span>';
+    btn.addEventListener('click', function () { original.click(); });
+    document.body.appendChild(btn);
+    var started = false;
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        // só mostra depois que a barra passou para cima da tela (rolando para baixo)
+        var passed = !e.isIntersecting && e.boundingClientRect.top < 0;
+        btn.classList.toggle('is-visible', passed);
+        started = true;
+      });
+    }, { threshold: 0 }).observe(bar);
+  }
+
   function initAll(root) {
     root = root || document;
+    if (root === document) initFloatFilter();
     initFooter(root);
     initVideos(root);
     initReveal(root);

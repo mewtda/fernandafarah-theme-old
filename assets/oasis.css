@@ -496,3 +496,21 @@ quick-add-sizes.qas--inline .qas__size.is-added::after { content: '✓'; positio
 
 /* 6) nome do produto com hover sutil */
 .product-item__name:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+
+/* Coleção: FILTRAR flutuante (canto inferior esquerdo) */
+.oa-float-filter {
+  position: fixed; left: 20px; bottom: 20px; z-index: 60;
+  display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 20px;
+  background: #fff; color: #000; border: 1px solid #000; border-radius: 0; cursor: pointer;
+  font-family: var(--oa-font); font-size: 12px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase;
+  box-shadow: 0 4px 16px rgba(0,0,0,.08);
+  opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .3s ease, transform .3s ease, background .2s, color .2s;
+}
+.oa-float-filter svg { width: 15px; height: 15px; }
+.oa-float-filter.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+.oa-float-filter:hover { background: #000; color: #fff; }
+html.open-sidebar .oa-float-filter, html.open-drawer .oa-float-filter { opacity: 0 !important; pointer-events: none !important; }
+@media (max-width: 767px) {
+  .oa-float-filter { left: 12px; bottom: 16px; height: 40px; padding: 0 16px; }
+}
