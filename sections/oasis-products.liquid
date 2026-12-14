@@ -4,9 +4,9 @@
   assign col = s.collection
   assign limit = s.limit
   if s.layout == 'spotlight'
-    assign cfg = '{"desktop":1,"mobile":1,"gap":0,"gapMobile":0,"loop":false}'
+    assign cfg = '{"desktop":1,"mobile":1.18,"centerMobile":true,"gap":0,"gapMobile":12,"loop":false}'
   else
-    assign cfg = '{"desktop":' | append: s.columns | append: ',"mobile":2,"gap":16,"gapMobile":8,"loop":false}'
+    assign cfg = '{"desktop":' | append: s.columns | append: ',"mobile":1.18,"centerMobile":true,"gap":16,"gapMobile":12,"loop":false}'
   endif
 -%}
 <section class="oa oa-products oa-reveal" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px; --cols: {{ s.columns }};">
@@ -35,7 +35,8 @@
             template_enable_color_swatches: true,
             template_enable_price: true,
             template_enable_product_badges: true,
-            template_enable_add_cart: true
+            template_enable_add_cart: true,
+            quick_add_sizes: true
           -%}
         </div>
       {%- endfor -%}

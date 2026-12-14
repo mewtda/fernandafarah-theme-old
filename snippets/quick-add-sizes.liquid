@@ -37,7 +37,8 @@
     assign form_id = 'qas-form-' | append: section_id | append: '-' | append: card_product.id
   -%}
   <quick-add-sizes
-    class="qas"
+    class="qas qas--inline"
+    data-inline
     data-color-pos="{{ color_pos }}"
     data-size-pos="{{ size_pos }}"
   >

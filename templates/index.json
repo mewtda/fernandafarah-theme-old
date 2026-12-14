@@ -91,8 +91,8 @@
       "settings": {
         "video": "shopify://files/videos/B42_1_SegundaPeleRendaPreta.mp4",
         "video_url": "",
-        "title": "NOVA COLEÇÃO",
-        "text": "Escreva aqui o manifesto da coleção: a inspiração, os tecidos e a sensação que cada peça carrega.",
+        "title": "RÉVEILLON 27",
+        "text": "Há uma luz que anuncia os recomeços. Uma coleção pensada para a última noite do ano: rendas, transparências e brilho em silhuetas fluidas, feitas para atravessar a virada com leveza e sofisticação.",
         "link_label": "",
         "link": ""
       }
@@ -102,7 +102,7 @@
       "settings": {
         "image": "shopify://shop_images/IMG_7289.jpg",
         "link": "shopify://collections/novidades",
-        "label": "EXPLORE A NOVA COLEÇÃO",
+        "label": "EXPLORE A COLEÇÃO RÉVEILLON",
         "text_color": "#ffffff",
         "ratio_desktop": "1470/646",
         "ratio_mobile": "4/5",
@@ -145,16 +145,16 @@
     "products_grid": {
       "type": "oasis-products",
       "settings": {
-        "layout": "grid",
-        "collection": "sale",
-        "limit": 4,
+        "layout": "carousel",
+        "collection": "mais-vendidos",
+        "limit": 12,
         "columns": 4,
         "title": "",
         "text": "",
         "side_left": "",
         "side_right": "",
         "button_label": "",
-        "padding_top": 16,
+        "padding_top": 40,
         "padding_bottom": 40
       }
     },
@@ -164,10 +164,10 @@
         "b1": {
           "type": "banner",
           "settings": {
-            "image": "shopify://shop_images/IMG_6111_1.jpg",
-            "link": "shopify://collections/novidades",
+            "image": "shopify://shop_images/IMG_3733.jpg",
+            "link": "shopify://collections/alfaiataria",
             "subheading": "NEW COLLECTION",
-            "heading": "FERNANDA",
+            "heading": "ALFAIATARIA",
             "button_label": "SHOP NOW",
             "align": "left",
             "text_color": "#ffffff"
@@ -176,12 +176,11 @@
         "b2": {
           "type": "banner",
           "settings": {
-            "image": "shopify://shop_images/DESK_-_Sale.png",
-            "image_mobile": "shopify://shop_images/MOB_-_Sale.png",
-            "link": "shopify://collections/sale",
+            "image": "shopify://shop_images/IMG_7594_1a2b5d26-8f7e-49e9-9cdf-d309cfb76a64.jpg",
+            "link": "shopify://collections/ao-mar",
             "subheading": "",
-            "heading": "",
-            "button_label": "",
+            "heading": "AO MAR",
+            "button_label": "SHOP NOW",
             "align": "left",
             "text_color": "#ffffff"
           }
@@ -193,7 +192,7 @@
       ],
       "settings": {
         "ratio_desktop": "735/499",
-        "ratio_mobile": "4/5",
+        "ratio_mobile": "390/240",
         "padding_top": 40
       }
     }

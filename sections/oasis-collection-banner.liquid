@@ -1,0 +1,37 @@
+{%- comment -%} OASIS — topo da coleção: banner com frase, breadcrumb, título central e contagem {%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign banner = collection.metafields.custom.banner.value | default: collection.image | default: s.fallback_image
+  assign banner_mobile = collection.metafields.custom.banner_mobile.value | default: s.fallback_image_mobile
+  assign phrase = collection.metafields.custom.banner_text.value | default: s.phrase
+-%}
+<section class="oa oa-colhead">
+  {%- if banner != blank -%}
+    <div class="oa-colhead__banner">
+      <picture>
+        {%- if banner_mobile != blank -%}<source media="(max-width: 767px)" srcset="{{ banner_mobile | image_url: width: 1080 }}">{%- endif -%}
+        {{ banner | image_url: width: 2400 | image_tag: sizes: '100vw', widths: '750, 1100, 1500, 1920, 2400', alt: collection.title, loading: 'eager' }}
+      </picture>
+      {%- if phrase != blank -%}<span class="oa-colhead__phrase">{{ phrase }}</span>{%- endif -%}
+    </div>
+  {%- endif -%}
+  <nav class="oa-colhead__crumb" aria-label="breadcrumb">
+    <a href="{{ routes.root_url }}">Início</a> / <span>{{ collection.title | default: 'Produtos' | capitalize }}</span>
+  </nav>
+  <div class="oa-colhead__title">
+    <h1>{{ collection.title | default: 'Produtos' }}</h1>
+    <p>{{ collection.products_count }} produto{% if collection.products_count != 1 %}s{% endif %}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Oasis · Topo coleção",
+  "settings": [
+    { "type": "paragraph", "content": "O banner usa, nesta ordem: metafield custom.banner da coleção, a imagem da coleção, ou a imagem padrão abaixo. A frase pode vir do metafield custom.banner_text." },
+    { "type": "image_picker", "id": "fallback_image", "label": "Imagem padrão (desktop)" },
+    { "type": "image_picker", "id": "fallback_image_mobile", "label": "Imagem padrão (mobile)" },
+    { "type": "text", "id": "phrase", "label": "Frase sobre o banner", "default": "EVERYTHING YOU NEED" }
+  ]
+}
+{% endschema %}

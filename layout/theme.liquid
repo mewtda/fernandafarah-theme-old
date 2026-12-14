@@ -243,6 +243,8 @@
 
     {% render 'whatsapp' %} 
     {{ 'ff-cart.css' | asset_url | stylesheet_tag }}
+    {{ 'quick-add-sizes.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'quick-add-sizes.js' | asset_url }}" defer="defer"></script>
     {{ 'oasis.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'oasis.js' | asset_url }}" defer="defer"></script>
   </body>

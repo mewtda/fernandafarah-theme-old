@@ -28,8 +28,9 @@
         spaceBetween: cfg.gapMobile != null ? cfg.gapMobile : 8,
         navigation: { prevEl: wrap.querySelector('.oa-arrow--prev'), nextEl: wrap.querySelector('.oa-arrow--next') },
         pagination: { el: wrap.querySelector('.oa-dots'), clickable: true },
+        centeredSlides: !!cfg.centerMobile,
         breakpoints: {
-          990: { slidesPerView: cfg.desktop || 1, spaceBetween: cfg.gap != null ? cfg.gap : 16 }
+          990: { slidesPerView: cfg.desktop || 1, spaceBetween: cfg.gap != null ? cfg.gap : 16, centeredSlides: false }
         }
       };
       if (cfg.fade) { opts.effect = 'fade'; opts.fadeEffect = { crossFade: true }; }

@@ -31,6 +31,17 @@ if (!customElements.get('quick-add-sizes')) {
         this.isOpen() ? this.close() : this.open();
       });
 
+      if (this.hasAttribute('data-inline') && this.sizePos > 0 && this.sizesEl) {
+        this.render();
+        this.panel.hidden = false;
+        this.close = () => {};
+        // re-render quando a cor do card muda
+        const card = this.closest('.product-item');
+        if (card) card.addEventListener('click', (e) => {
+          if (e.target.closest('.product__color-swatches--js')) setTimeout(() => this.render(), 50);
+        });
+      }
+
       const closeBtn = this.querySelector('.qas__close');
       if (closeBtn) closeBtn.addEventListener('click', () => this.close());
 
@@ -89,6 +100,7 @@ if (!customElements.get('quick-add-sizes')) {
         btn.type = 'button';
         btn.className = 'qas__size';
         btn.textContent = size;
+        if (variant.available) btn.classList.add('is-available');
         if (!variant.available) {
           btn.disabled = true;
           btn.setAttribute('aria-label', size + ' (esgotado)');
