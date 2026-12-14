@@ -162,7 +162,11 @@ if (!customElements.get('quick-add-sizes')) {
 
     finish(btn) {
       this.classList.remove('is-loading');
-      if (btn) btn.classList.remove('is-loading');
+      if (btn) {
+        btn.classList.remove('is-loading');
+        btn.classList.add('is-added');
+        setTimeout(() => btn.classList.remove('is-added'), 1600);
+      }
       this.close();
       this.classList.add('is-added');
       clearTimeout(this._addedTimer);

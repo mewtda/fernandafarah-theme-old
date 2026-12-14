@@ -459,3 +459,40 @@ quick-add-sizes.qas--inline .qas__size[disabled] { opacity: .55; text-decoration
 .oa-lookbook__logo { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; pointer-events: none; }
 .oa-lookbook__logo img { width: 62% !important; height: auto !important; object-fit: contain !important; filter: drop-shadow(0 1px 6px rgba(0,0,0,.25)); }
 .oa-lookbook__feature video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+
+/* =========================================================
+   INTERAÇÕES DO CARD — correções
+   ========================================================= */
+/* 1) Carrosséis Oasis: o tema escondia slides ao passar na bolinha (.show-tooltip) → card piscava */
+.oa .swiper.show-tooltip { overflow: hidden !important; }
+.oa .swiper.show-tooltip .swiper-slide { opacity: 1 !important; pointer-events: auto !important; }
+
+/* 2) 2ª foto: hover no card inteiro (não só na foto), sem alternar ao cruzar bolinhas/tamanhos */
+.product-item__inner .secondary-image { transition: opacity .45s ease !important; }
+@media (hover: hover) {
+  .product-item__wrapper:hover .product-item__inner .secondary-image { opacity: 1; }
+  /* ao escolher cor, mostra a foto da cor (esconde a 2ª foto) */
+  .product-item__wrapper:has(.product__color-swatches:hover) .product-item__inner .secondary-image { opacity: 0 !important; }
+}
+
+/* 3) bolinhas: feedback claro, área de toque maior, sem tooltip */
+.product-item__information > .product__color-swatches .product__color-swatches--js {
+  cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; box-shadow: 0 0 0 1px rgba(0,0,0,.12);
+}
+.product-item__information > .product__color-swatches .product__color-swatches--js:hover { transform: scale(1.15); }
+.product-item__information > .product__color-swatches .product__color-swatches--js.active { box-shadow: 0 0 0 1px #fff, 0 0 0 2px var(--oa-text); }
+
+/* 4) favoritos: estado ativo visível */
+.product-item__button-wishlist:hover { color: var(--oa-text) !important; }
+.product-item__button-wishlist.active { color: var(--oa-brown) !important; }
+.product-item__button-wishlist.active svg path { fill: currentColor; }
+
+/* 5) chip de tamanho: carregando / adicionado */
+quick-add-sizes.qas--inline .qas__size { position: relative; transition: background .2s, color .2s; }
+quick-add-sizes.qas--inline .qas__size.is-loading { color: transparent !important; }
+quick-add-sizes.qas--inline .qas__size.is-added { background: #2f6b3a !important; color: transparent !important; }
+quick-add-sizes.qas--inline .qas__size.is-added::after { content: '✓'; position: absolute; inset: 0; color: #fff; font-size: 11px; line-height: inherit; text-align: center; }
+
+/* 6) nome do produto com hover sutil */
+.product-item__name:hover { text-decoration: underline; text-underline-offset: 3px; }

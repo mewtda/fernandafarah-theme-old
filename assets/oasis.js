@@ -29,6 +29,7 @@
         navigation: { prevEl: wrap.querySelector('.oa-arrow--prev'), nextEl: wrap.querySelector('.oa-arrow--next') },
         pagination: { el: wrap.querySelector('.oa-dots'), clickable: true },
         centeredSlides: !!cfg.centerMobile,
+        watchSlidesProgress: true,
         breakpoints: {
           990: { slidesPerView: cfg.desktop || 1, spaceBetween: cfg.gap != null ? cfg.gap : 16, centeredSlides: false }
         }
@@ -61,9 +62,27 @@
     });
   }
 
+  // vídeos das seções Oasis: garante play quando visível (alguns scripts/navegadores seguram o autoplay)
+  var vio = 'IntersectionObserver' in window
+    ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var v = e.target;
+          if (e.isIntersecting) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+          else { v.pause(); }
+        });
+      }, { threshold: 0.2 })
+    : null;
+  function initVideos(root) {
+    root.querySelectorAll('.oa video').forEach(function (v) {
+      v.muted = true; v.setAttribute('playsinline', '');
+      if (vio) vio.observe(v); else { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+  }
+
   function initAll(root) {
     root = root || document;
     initFooter(root);
+    initVideos(root);
     initReveal(root);
     initTopbar(root);
     if (!initSliders(root)) {
