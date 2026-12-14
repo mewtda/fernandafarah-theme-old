@@ -53,7 +53,8 @@
         "letter_spacing": 5,
         "padding_top": 10,
         "padding_bottom": 10
-      }
+      },
+      "disabled": true
     },
     "top_bar_CbXNYj": {
       "type": "top-bar",
@@ -175,21 +176,21 @@
       "settings": {
         "section_width": "fluid_container",
         "color_scheme": "default",
-        "logo_position": "left_left",
+        "logo_position": "center",
         "logo_position_option": 1,
         "separator_line": "unset",
         "enable_login_popup": true,
         "sticky_header_type": "always",
         "sticky_header_mobile": true,
-        "transparent_header": true,
-        "transparent_mobile": true,
-        "header_box": true,
+        "transparent_header": false,
+        "transparent_mobile": false,
+        "header_box": false,
         "transparent_text_icon_color": "#ffffff",
         "transparent_bg_color": "rgba(0,0,0,0)",
         "mega_menu": "main-menu",
         "dropdowns_animation": "fade-in-down",
         "uppercase_first": true,
-        "menu_font_weight": "500",
+        "menu_font_weight": "400",
         "submenu_font_weight": "500",
         "hot": "Hot",
         "label_color_hot": "#000000",
@@ -207,7 +208,7 @@
         "menu_mobile_background": "#000000",
         "show_search": true,
         "show_account_icon": true,
-        "show_wishlist_icon": false,
+        "show_wishlist_icon": true,
         "show_shopping_cart": true,
         "show_currency": false,
         "show_language": false,
@@ -215,9 +216,71 @@
         "padding_top": 0,
         "padding_bottom": 0
       }
+    },
+    "oasis_topbar": {
+      "type": "oasis-topbar",
+      "blocks": {
+        "msg_1": {
+          "type": "message",
+          "settings": {
+            "text": "SEU LOOK CHEGA ATÉ VOCÊ ANTES DAS FESTAS",
+            "link": ""
+          }
+        },
+        "msg_2": {
+          "type": "message",
+          "settings": {
+            "text": "FRETE GRÁTIS ACIMA DE R$ 1800",
+            "link": ""
+          }
+        },
+        "msg_3": {
+          "type": "message",
+          "settings": {
+            "text": "10% OFF COM O CUPOM PRIMEIRACOMPRA",
+            "link": ""
+          }
+        },
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "text": "FF·CLUB",
+            "link": "",
+            "icon": "club"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "text": "TROCA/DEVOLUÇÃO",
+            "link": "",
+            "icon": "exchange"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "text": "AJUDA",
+            "link": "",
+            "icon": "help"
+          }
+        }
+      },
+      "block_order": [
+        "msg_1",
+        "msg_2",
+        "msg_3",
+        "link_1",
+        "link_2",
+        "link_3"
+      ],
+      "settings": {
+        "change_every": 4
+      }
     }
   },
   "order": [
+    "oasis_topbar",
     "announcement_dawn",
     "top_bar_CbXNYj",
     "header"

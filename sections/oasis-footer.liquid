@@ -1,0 +1,99 @@
+{%- comment -%} OASIS — rodapé: newsletter, contato, 3 colunas de links, selos e barra inferior {%- endcomment -%}
+{%- assign s = section.settings -%}
+<footer class="oa oa-footer">
+  <div class="oa-footer__cols">
+    <div class="oa-footer__news-col oa-footer__news">
+      <h4 class="oa-footer__h">{{ s.news_title }}</h4>
+      {%- form 'customer', id: 'oa-footer-news' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <input type="email" name="contact[email]" placeholder="{{ s.news_placeholder }}" aria-label="{{ s.news_placeholder }}" required autocomplete="email">
+        <button type="submit" aria-label="Enviar">&gt;&gt;</button>
+        {%- if form.posted_successfully? -%}<p class="oa-footer__msg">Obrigado por se inscrever!</p>{%- endif -%}
+        {%- if form.errors -%}<p class="oa-footer__msg">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+      {%- endform -%}
+      <div class="oa-footer__social">{% render 'social-icons' %}</div>
+      {%- if s.seal_1 != blank or s.seal_2 != blank -%}
+        <div class="oa-footer__seals">
+          {%- if s.seal_1 != blank -%}{{ s.seal_1 | image_url: height: 80 | image_tag: loading: 'lazy' }}{%- endif -%}
+          {%- if s.seal_2 != blank -%}{{ s.seal_2 | image_url: height: 80 | image_tag: loading: 'lazy' }}{%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="oa-footer__contact">
+      <h4 class="oa-footer__h">{{ s.contact_title }}</h4>
+      <ul>
+        {%- if s.whatsapp != blank -%}
+          {%- assign wa = s.whatsapp | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | remove: '+' -%}
+          <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4l-.7-.4zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.3c-1.5 0-3-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.3 8.3 0 1 1 12 20.3z"/></svg><a href="https://wa.me/{{ wa }}" target="_blank" rel="noopener">{{ s.whatsapp }}</a></li>
+        {%- endif -%}
+        {%- if s.phone != blank -%}
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:{{ s.phone | remove: ' ' }}">{{ s.phone }}</a></li>
+        {%- endif -%}
+        {%- if s.email != blank -%}
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="m2 6 10 7 10-7"/></svg><a href="mailto:{{ s.email }}" style="word-break: break-all;">{{ s.email }}</a></li>
+        {%- endif -%}
+      </ul>
+    </div>
+
+    {%- for block in section.blocks -%}
+      <div {{ block.shopify_attributes }}>
+        <h4 class="oa-footer__h">{{ block.settings.title | default: block.settings.menu.title }}</h4>
+        <ul>
+          {%- for link in block.settings.menu.links -%}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endfor -%}
+  </div>
+
+  <div class="oa-footer__bottom">
+    <div>{{ s.bottom_left }}</div>
+    {%- assign year = 'now' | date: '%Y' -%}
+    <div>{{ s.bottom_center | replace: '[ano]', year }}</div>
+    <div>{{ s.bottom_right }}</div>
+  </div>
+</footer>
+
+{%- if s.whatsapp_float and s.whatsapp != blank -%}
+  {%- assign wa = s.whatsapp | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | remove: '+' -%}
+  <a class="oa-whats" href="https://wa.me/{{ wa }}" target="_blank" rel="noopener" aria-label="Fale conosco pelo WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4l-.7-.4zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.3c-1.5 0-3-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.3 8.3 0 1 1 12 20.3z"/></svg></a>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Oasis · Rodapé",
+  "settings": [
+    { "type": "header", "content": "Newsletter" },
+    { "type": "text", "id": "news_title", "label": "Título", "default": "RECEBA AS NOVIDADES" },
+    { "type": "text", "id": "news_placeholder", "label": "Placeholder", "default": "Qual seu e-mail?" },
+    { "type": "header", "content": "Contato" },
+    { "type": "text", "id": "contact_title", "label": "Título", "default": "CONTATO" },
+    { "type": "text", "id": "whatsapp", "label": "WhatsApp (com DDI e DDD)" },
+    { "type": "checkbox", "id": "whatsapp_float", "label": "Botão flutuante de WhatsApp", "default": true },
+    { "type": "text", "id": "phone", "label": "Telefone" },
+    { "type": "text", "id": "email", "label": "E-mail" },
+    { "type": "header", "content": "Selos" },
+    { "type": "image_picker", "id": "seal_1", "label": "Selo 1" },
+    { "type": "image_picker", "id": "seal_2", "label": "Selo 2" },
+    { "type": "header", "content": "Barra inferior" },
+    { "type": "text", "id": "bottom_left", "label": "Texto à esquerda", "default": "FERNANDA FARAH | CNPJ 00.000.000/0000-00" },
+    { "type": "text", "id": "bottom_center", "label": "Texto central", "info": "Use [ano] para o ano atual", "default": "Todos os direitos reservados – Copyright [ano]" },
+    { "type": "text", "id": "bottom_right", "label": "Texto à direita" }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Coluna de links",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Título" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Oasis · Rodapé", "blocks": [{ "type": "menu" }, { "type": "menu" }, { "type": "menu" }] }],
+  "enabled_on": { "groups": ["footer"] }
+}
+{% endschema %}

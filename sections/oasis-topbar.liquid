@@ -1,0 +1,65 @@
+{%- comment -%} OASIS — barra superior: mensagem central rotativa + links à direita {%- endcomment -%}
+<div class="oa oa-topbar" data-oa-topbar data-every="{{ section.settings.change_every }}">
+  <div class="oa-topbar__inner">
+    <div class="oa-topbar__msgs">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'message' -%}
+          <div class="oa-topbar__msg{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}>
+            {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{{ block.settings.text }}</a>{%- else -%}{{ block.settings.text }}{%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <div class="oa-topbar__links">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'link' -%}
+          <a href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>
+            {%- case block.settings.icon -%}
+              {%- when 'club' -%}<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg>
+              {%- when 'exchange' -%}<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M2.5 8a5.5 5.5 0 0 1 9.6-3.6M13.5 8a5.5 5.5 0 0 1-9.6 3.6"/><path d="M12.5 1.5v3h-3M3.5 14.5v-3h3"/></svg>
+              {%- when 'help' -%}<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><circle cx="8" cy="8" r="6.5"/><path d="M6.2 6.2a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.4"/><circle cx="8" cy="11.6" r=".5" fill="currentColor"/></svg>
+              {%- else -%}
+            {%- endcase -%}
+            <span>{{ block.settings.text }}</span>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Oasis · Barra superior",
+  "class": "oa-topbar-section",
+  "settings": [
+    { "type": "range", "id": "change_every", "label": "Trocar mensagem a cada (s)", "min": 2, "max": 10, "step": 1, "default": 4 }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Mensagem",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Texto", "default": "SEU LOOK CHEGA ATÉ VOCÊ ANTES DAS FESTAS" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    },
+    {
+      "type": "link",
+      "name": "Link à direita",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Texto", "default": "Ajuda" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "select", "id": "icon", "label": "Ícone", "default": "help", "options": [
+          { "value": "none", "label": "Nenhum" },
+          { "value": "club", "label": "Clube" },
+          { "value": "exchange", "label": "Troca" },
+          { "value": "help", "label": "Ajuda" }
+        ] }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Oasis · Barra superior" }],
+  "enabled_on": { "groups": ["header"] }
+}
+{% endschema %}

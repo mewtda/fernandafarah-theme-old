@@ -111,11 +111,56 @@
         "enable_back_top": false,
         "background": "#000000",
         "text_color": "#ffffff"
+      },
+      "disabled": true
+    },
+    "oasis_footer": {
+      "type": "oasis-footer",
+      "blocks": {
+        "menu_1": {
+          "type": "menu",
+          "settings": {
+            "title": "AJUDA",
+            "menu": "institucional"
+          }
+        },
+        "menu_2": {
+          "type": "menu",
+          "settings": {
+            "title": "SOBRE",
+            "menu": "main-menu"
+          }
+        },
+        "menu_3": {
+          "type": "menu",
+          "settings": {
+            "title": "TERMOS",
+            "menu": "footer"
+          }
+        }
+      },
+      "block_order": [
+        "menu_1",
+        "menu_2",
+        "menu_3"
+      ],
+      "settings": {
+        "news_title": "RECEBA AS NOVIDADES",
+        "news_placeholder": "Qual seu e-mail?",
+        "contact_title": "CONTATO",
+        "whatsapp": "55 31 97110-9057",
+        "whatsapp_float": false,
+        "phone": "",
+        "email": "",
+        "bottom_left": "FERNANDA FARAH | CNPJ 20.203.489/0001-06",
+        "bottom_center": "Todos os direitos reservados – Copyright [ano]",
+        "bottom_right": ""
       }
     }
   },
   "order": [
     "ff_footer",
-    "footer"
+    "footer",
+    "oasis_footer"
   ]
 }

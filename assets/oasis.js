@@ -1,0 +1,74 @@
+/* OASIS LOOK — sliders (Swiper do tema) + reveal ao rolar + top bar rotativa */
+(function () {
+  var io = 'IntersectionObserver' in window
+    ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.15 })
+    : null;
+
+  function initReveal(root) {
+    root.querySelectorAll('.oa-reveal:not(.is-in)').forEach(function (el) {
+      io ? io.observe(el) : el.classList.add('is-in');
+    });
+  }
+
+  function initSliders(root) {
+    if (typeof window.Swiper === 'undefined') return false;
+    root.querySelectorAll('[data-oa-swiper]').forEach(function (el) {
+      if (el.swiper) el.swiper.destroy(true, true);
+      var cfg = {};
+      try { cfg = JSON.parse(el.getAttribute('data-oa-swiper') || '{}'); } catch (e) {}
+      var wrap = el.closest('[data-oa-slider]') || el.parentElement;
+      var opts = {
+        loop: !!cfg.loop,
+        speed: cfg.speed || 700,
+        slidesPerView: cfg.mobile || 1,
+        spaceBetween: cfg.gapMobile != null ? cfg.gapMobile : 8,
+        navigation: { prevEl: wrap.querySelector('.oa-arrow--prev'), nextEl: wrap.querySelector('.oa-arrow--next') },
+        pagination: { el: wrap.querySelector('.oa-dots'), clickable: true },
+        breakpoints: {
+          990: { slidesPerView: cfg.desktop || 1, spaceBetween: cfg.gap != null ? cfg.gap : 16 }
+        }
+      };
+      if (cfg.fade) { opts.effect = 'fade'; opts.fadeEffect = { crossFade: true }; }
+      if (cfg.autoplay) opts.autoplay = { delay: cfg.autoplay * 1000, disableOnInteraction: false, pauseOnMouseEnter: true };
+      new window.Swiper(el, opts);
+    });
+    return true;
+  }
+
+  function initTopbar(root) {
+    root.querySelectorAll('[data-oa-topbar]').forEach(function (bar) {
+      var msgs = bar.querySelectorAll('.oa-topbar__msg');
+      if (bar._oaTimer) clearInterval(bar._oaTimer);
+      if (msgs.length < 2) return;
+      var i = 0, every = (parseInt(bar.getAttribute('data-every'), 10) || 4) * 1000;
+      bar._oaTimer = setInterval(function () {
+        msgs[i].classList.remove('is-active');
+        i = (i + 1) % msgs.length;
+        msgs[i].classList.add('is-active');
+      }, every);
+    });
+  }
+
+  function initAll(root) {
+    root = root || document;
+    initReveal(root);
+    initTopbar(root);
+    if (!initSliders(root)) {
+      var tries = 0;
+      var t = setInterval(function () {
+        if (initSliders(root) || ++tries > 50) clearInterval(t);
+      }, 100);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { initAll(); });
+  } else {
+    initAll();
+  }
+  document.addEventListener('shopify:section:load', function (e) { initAll(e.target); });
+})();

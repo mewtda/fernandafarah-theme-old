@@ -1,0 +1,35 @@
+{%- comment -%} OASIS — imagem full width com link sublinhado central {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="oa oa-highlight oa-reveal" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px; --ratio-d: {{ s.ratio_desktop }}; --ratio-m: {{ s.ratio_mobile }};">
+  <a href="{{ s.link | default: '#' }}" class="oa-highlight__media">
+    {%- if s.image != blank -%}
+      <picture>
+        {%- if s.image_mobile != blank -%}<source media="(max-width: 767px)" srcset="{{ s.image_mobile | image_url: width: 1080 }}">{%- endif -%}
+        {{ s.image | image_url: width: 2400 | image_tag: loading: 'lazy', sizes: '100vw', widths: '750, 1100, 1500, 1920, 2400' }}
+      </picture>
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag }}
+    {%- endif -%}
+    {%- if s.label != blank -%}
+      <span class="oa-highlight__label" style="color: {{ s.text_color }};"><span class="oa-link">{{ s.label }}</span></span>
+    {%- endif -%}
+  </a>
+</section>
+
+{% schema %}
+{
+  "name": "Oasis · Destaque full width",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Imagem desktop" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Imagem mobile" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "text", "id": "label", "label": "Texto do link", "default": "EXPLORE A COLEÇÃO" },
+    { "type": "color", "id": "text_color", "label": "Cor do texto", "default": "#ffffff" },
+    { "type": "text", "id": "ratio_desktop", "label": "Proporção desktop", "default": "1470/646" },
+    { "type": "text", "id": "ratio_mobile", "label": "Proporção mobile", "default": "4/5" },
+    { "type": "range", "id": "padding_top", "label": "Espaço acima", "min": 0, "max": 120, "step": 4, "default": 56, "unit": "px" },
+    { "type": "range", "id": "padding_bottom", "label": "Espaço abaixo", "min": 0, "max": 120, "step": 4, "default": 0, "unit": "px" }
+  ],
+  "presets": [{ "name": "Oasis · Destaque full width" }]
+}
+{% endschema %}

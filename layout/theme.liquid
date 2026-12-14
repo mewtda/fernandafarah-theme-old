@@ -243,6 +243,8 @@
 
     {% render 'whatsapp' %} 
     {{ 'ff-cart.css' | asset_url | stylesheet_tag }}
+    {{ 'oasis.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'oasis.js' | asset_url }}" defer="defer"></script>
   </body>
   <style>
     @media (min-width: 768px) {

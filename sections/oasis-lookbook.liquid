@@ -1,0 +1,63 @@
+{%- comment -%} OASIS — vídeo vertical à esquerda + 4 looks + título/texto da coleção {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="oa oa-lookbook">
+  <div class="oa-lookbook__grid">
+    <div class="oa-lookbook__video oa-reveal">
+      {%- if s.video != blank -%}
+        {{ s.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, image_size: '900x' }}
+      {%- elsif s.video_url != blank -%}
+        <video src="{{ s.video_url }}" autoplay loop muted playsinline></video>
+      {%- elsif s.video_image != blank -%}
+        {{ s.video_image | image_url: width: 900 | image_tag: loading: 'lazy' }}
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag }}
+      {%- endif -%}
+    </div>
+    <div class="oa-lookbook__right">
+      <div class="oa-lookbook__looks">
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          {%- if b.link != blank -%}<a href="{{ b.link }}" class="oa-reveal" style="transition-delay: {{ forloop.index0 | times: 120 }}ms" {{ block.shopify_attributes }}>{%- else -%}<div class="oa-reveal" style="transition-delay: {{ forloop.index0 | times: 120 }}ms" {{ block.shopify_attributes }}>{%- endif -%}
+            {%- if b.image != blank -%}
+              {{ b.image | image_url: width: 700 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 18vw, 50vw', widths: '360, 520, 700' }}
+            {%- else -%}
+              {{ 'product-apparel-2' | placeholder_svg_tag }}
+            {%- endif -%}
+          {%- if b.link != blank -%}</a>{%- else -%}</div>{%- endif -%}
+        {%- endfor -%}
+      </div>
+      <div class="oa-lookbook__text oa-reveal">
+        {%- if s.title != blank -%}<h2 class="oa-title">{{ s.title }}</h2>{%- endif -%}
+        {%- if s.text != blank -%}<p>{{ s.text }}</p>{%- endif -%}
+        {%- if s.link_label != blank -%}<div style="margin-top: 24px;"><a href="{{ s.link }}" class="oa-link">{{ s.link_label }}</a></div>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Oasis · Lookbook coleção",
+  "settings": [
+    { "type": "video", "id": "video", "label": "Vídeo vertical (upload Shopify)" },
+    { "type": "url", "id": "video_url", "label": "Ou URL direta do vídeo (.mp4)" },
+    { "type": "image_picker", "id": "video_image", "label": "Ou imagem vertical" },
+    { "type": "text", "id": "title", "label": "Título", "default": "NOVA COLEÇÃO" },
+    { "type": "textarea", "id": "text", "label": "Texto", "default": "Escreva aqui o manifesto da coleção: a inspiração, os tecidos e a sensação que cada peça carrega." },
+    { "type": "text", "id": "link_label", "label": "Texto do link (opcional)" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "blocks": [
+    {
+      "type": "look",
+      "name": "Look",
+      "limit": 8,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Imagem" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Oasis · Lookbook coleção", "blocks": [{ "type": "look" }, { "type": "look" }, { "type": "look" }, { "type": "look" }] }]
+}
+{% endschema %}

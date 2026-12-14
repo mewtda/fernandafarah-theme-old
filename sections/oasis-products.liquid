@@ -1,0 +1,87 @@
+{%- comment -%} OASIS — produtos: carrossel 4 colunas, grade, ou spotlight (palavras laterais + 1 produto central) {%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign col = s.collection
+  assign limit = s.limit
+  if s.layout == 'spotlight'
+    assign cfg = '{"desktop":1,"mobile":1,"gap":0,"gapMobile":0,"loop":false}'
+  else
+    assign cfg = '{"desktop":' | append: s.columns | append: ',"mobile":2,"gap":16,"gapMobile":8,"loop":false}'
+  endif
+-%}
+<section class="oa oa-products oa-reveal" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px; --cols: {{ s.columns }};">
+  {%- if s.title != blank or s.text != blank -%}
+    <div class="oa-products__head">
+      {%- if s.title != blank -%}<h2 class="oa-title">{{ s.title }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<p>{{ s.text }}</p>{%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- capture slides -%}
+    {%- if col != blank and col.products_count > 0 -%}
+      {%- for product in col.products limit: limit -%}
+        <div class="swiper-slide">{% render 'oasis-product-card', product: product, installments: s.installments, show_sizes: s.show_sizes %}</div>
+      {%- endfor -%}
+    {%- else -%}
+      {%- for i in (1..4) -%}
+        <div class="swiper-slide">
+          <div class="oa-card"><div class="oa-card__media">{{ 'product-apparel-1' | placeholder_svg_tag }}</div>
+          <div class="oa-card__info"><h3 class="oa-card__name">Nome do produto</h3><div class="oa-card__price"><b>{{ 99900 | money }}</b></div></div></div>
+        </div>
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endcapture -%}
+
+  {%- case s.layout -%}
+    {%- when 'grid' -%}
+      <div class="oa-products__grid">{{ slides | replace: 'class="swiper-slide"', 'class="oa-products__cell"' }}</div>
+    {%- when 'spotlight' -%}
+      <div class="oa-spot">
+        <div class="oa-spot__side oa-spot__side--left"><div class="oa-title">{{ s.side_left }}</div></div>
+        <div class="oa-spot__wrap oa-products__slider" data-oa-slider style="position: relative;">
+          <div class="swiper" data-oa-swiper='{{ cfg }}'><div class="swiper-wrapper">{{ slides }}</div></div>
+          <button type="button" class="oa-arrow oa-arrow--prev" aria-label="Anterior"><svg viewBox="0 0 22 40"><path d="M21 1 1 20l20 19"/></svg></button>
+          <button type="button" class="oa-arrow oa-arrow--next" aria-label="Próximo"><svg viewBox="0 0 22 40"><path d="m1 1 20 19L1 39"/></svg></button>
+          <div class="oa-dots"></div>
+        </div>
+        <div class="oa-spot__side oa-spot__side--right"><div class="oa-title">{{ s.side_right }}</div></div>
+      </div>
+    {%- else -%}
+      <div class="oa-products__slider" data-oa-slider>
+        <div class="swiper" data-oa-swiper='{{ cfg }}'><div class="swiper-wrapper">{{ slides }}</div></div>
+        <button type="button" class="oa-arrow oa-arrow--prev" aria-label="Anterior"><svg viewBox="0 0 22 40"><path d="M21 1 1 20l20 19"/></svg></button>
+        <button type="button" class="oa-arrow oa-arrow--next" aria-label="Próximo"><svg viewBox="0 0 22 40"><path d="m1 1 20 19L1 39"/></svg></button>
+        <div class="oa-dots"></div>
+      </div>
+  {%- endcase -%}
+
+  {%- if s.button_label != blank and col != blank -%}
+    <div class="oa-products__more"><a href="{{ col.url }}" class="oa-link">{{ s.button_label }}</a></div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Oasis · Produtos",
+  "settings": [
+    { "type": "select", "id": "layout", "label": "Layout", "default": "carousel", "options": [
+      { "value": "carousel", "label": "Carrossel" },
+      { "value": "grid", "label": "Grade" },
+      { "value": "spotlight", "label": "Spotlight (1 produto + palavras laterais)" }
+    ] },
+    { "type": "collection", "id": "collection", "label": "Coleção" },
+    { "type": "range", "id": "limit", "label": "Quantidade de produtos", "min": 2, "max": 24, "step": 1, "default": 12 },
+    { "type": "range", "id": "columns", "label": "Colunas no desktop", "min": 2, "max": 6, "step": 1, "default": 4 },
+    { "type": "text", "id": "title", "label": "Título" },
+    { "type": "text", "id": "text", "label": "Texto abaixo do título" },
+    { "type": "text", "id": "side_left", "label": "Spotlight: palavra à esquerda", "default": "PERFECT" },
+    { "type": "text", "id": "side_right", "label": "Spotlight: palavra à direita", "default": "WHITE" },
+    { "type": "checkbox", "id": "show_sizes", "label": "Mostrar tamanhos no hover", "default": true },
+    { "type": "range", "id": "installments", "label": "Parcelas sem juros no card (0 = oculto)", "min": 0, "max": 12, "step": 1, "default": 0 },
+    { "type": "text", "id": "button_label", "label": "Texto do link 'ver todos'" },
+    { "type": "range", "id": "padding_top", "label": "Espaço acima", "min": 0, "max": 120, "step": 4, "default": 16, "unit": "px" },
+    { "type": "range", "id": "padding_bottom", "label": "Espaço abaixo", "min": 0, "max": 120, "step": 4, "default": 40, "unit": "px" }
+  ],
+  "presets": [{ "name": "Oasis · Produtos" }]
+}
+{% endschema %}
