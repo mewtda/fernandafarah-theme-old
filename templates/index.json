@@ -56,29 +56,33 @@
         "l1": {
           "type": "look",
           "settings": {
-            "image": "shopify://shop_images/Fotos_site_fernanda_1_093d0791-8f95-4178-923d-f84278d8c619.jpg",
-            "link": "shopify://collections/novidades"
+            "product": "vestido-em-renda-com-peca-dourada",
+            "media_index": 1,
+            "link": ""
           }
         },
         "l2": {
           "type": "look",
           "settings": {
-            "image": "shopify://shop_images/Fotos_site_fernanda_2_52de46ae-b947-4215-989d-7ac94db59318.jpg",
-            "link": "shopify://collections/novidades"
+            "product": "vestido-de-alcinha-em-renda-decote-bordado",
+            "media_index": 5,
+            "link": ""
           }
         },
         "l3": {
           "type": "look",
           "settings": {
-            "image": "shopify://shop_images/Fotos_site_fernanda_3.jpg",
-            "link": "shopify://collections/novidades"
+            "product": "vestido-longo-em-malha-frente-unica-pala-drapeada",
+            "media_index": 1,
+            "link": ""
           }
         },
         "l4": {
           "type": "look",
           "settings": {
-            "image": "shopify://shop_images/Fotos_site_fernanda_4_bc7c06c9-75d2-4ad2-8855-a5fc562e2b75.jpg",
-            "link": "shopify://collections/novidades"
+            "product": "conjunto-em-chiffon-com-blusa-de-gola-alta-e-saia-de-babados",
+            "media_index": 1,
+            "link": ""
           }
         }
       },
@@ -89,12 +93,13 @@
         "l4"
       ],
       "settings": {
-        "video": "shopify://files/videos/B42_1_SegundaPeleRendaPreta.mp4",
-        "video_url": "",
         "title": "RÉVEILLON 27",
         "text": "Há uma luz que anuncia os recomeços. Uma coleção pensada para a última noite do ano: rendas, transparências e brilho em silhuetas fluidas, feitas para atravessar a virada com leveza e sofisticação.",
         "link_label": "",
-        "link": ""
+        "link": "",
+        "feature_product": "vestido-longo-em-chiffon-com-renda-coracao",
+        "feature_variant": "68700464447797",
+        "feature_label": "SHOP NOW"
       }
     },
     "highlight": {
@@ -104,7 +109,7 @@
         "link": "shopify://collections/novidades",
         "label": "EXPLORE A COLEÇÃO RÉVEILLON",
         "text_color": "#ffffff",
-        "ratio_desktop": "",
+        "ratio_desktop": "1470/520",
         "ratio_mobile": "",
         "padding_top": 56,
         "padding_bottom": 0
