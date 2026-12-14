@@ -44,8 +44,8 @@
         "s2"
       ],
       "settings": {
-        "ratio_desktop": "1470/610",
-        "ratio_mobile": "3/4",
+        "ratio_desktop": "",
+        "ratio_mobile": "",
         "autoplay": 5,
         "fade": false
       }
@@ -104,8 +104,8 @@
         "link": "shopify://collections/novidades",
         "label": "EXPLORE A COLEÇÃO RÉVEILLON",
         "text_color": "#ffffff",
-        "ratio_desktop": "1470/646",
-        "ratio_mobile": "4/5",
+        "ratio_desktop": "",
+        "ratio_mobile": "",
         "padding_top": 56,
         "padding_bottom": 0
       }

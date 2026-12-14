@@ -127,22 +127,14 @@
         "menu_2": {
           "type": "menu",
           "settings": {
-            "title": "SOBRE",
+            "title": "COMPRE",
             "menu": "main-menu"
-          }
-        },
-        "menu_3": {
-          "type": "menu",
-          "settings": {
-            "title": "TERMOS",
-            "menu": "footer"
           }
         }
       },
       "block_order": [
         "menu_1",
-        "menu_2",
-        "menu_3"
+        "menu_2"
       ],
       "settings": {
         "news_title": "RECEBA AS NOVIDADES",

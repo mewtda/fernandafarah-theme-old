@@ -54,8 +54,16 @@
     });
   }
 
+  function initFooter(root) {
+    var mobile = window.matchMedia('(max-width: 989px)').matches;
+    root.querySelectorAll('.oa-footer__acc').forEach(function (d) {
+      if (mobile) d.removeAttribute('open'); else d.setAttribute('open', '');
+    });
+  }
+
   function initAll(root) {
     root = root || document;
+    initFooter(root);
     initReveal(root);
     initTopbar(root);
     if (!initSliders(root)) {

@@ -1,6 +1,16 @@
 {%- comment -%} OASIS — imagem full width com link sublinhado central {%- endcomment -%}
-{%- assign s = section.settings -%}
-<section class="oa oa-highlight oa-reveal" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px; --ratio-d: {{ s.ratio_desktop }}; --ratio-m: {{ s.ratio_mobile }};">
+{%- liquid
+  assign s = section.settings
+  assign ratio_d = s.ratio_desktop
+  if ratio_d == blank and s.image != blank
+    assign ratio_d = s.image.aspect_ratio
+  endif
+  assign ratio_m = s.ratio_mobile
+  if ratio_m == blank and s.image_mobile != blank
+    assign ratio_m = s.image_mobile.aspect_ratio
+  endif
+-%}
+<section class="oa oa-highlight oa-reveal" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px; {% if ratio_d != blank %}--ratio-d: {{ ratio_d }};{% endif %} {% if ratio_m != blank %}--ratio-m: {{ ratio_m }};{% endif %}">
   <a href="{{ s.link | default: '#' }}" class="oa-highlight__media">
     {%- if s.image != blank -%}
       <picture>

@@ -3,7 +3,22 @@
   assign s = section.settings
   assign cfg = '{"desktop":1,"mobile":1,"gap":0,"gapMobile":0,"loop":true,"fade":' | append: s.fade | append: ',"autoplay":' | append: s.autoplay | append: '}'
 -%}
-<div class="oa oa-hero" data-oa-slider style="--ratio-d: {{ s.ratio_desktop }}; --ratio-m: {{ s.ratio_mobile }};">
+{%- liquid
+  assign first = section.blocks.first.settings
+  assign ratio_d = s.ratio_desktop
+  if ratio_d == blank and first.image != blank
+    assign ratio_d = first.image.aspect_ratio
+  endif
+  assign ratio_m = s.ratio_mobile
+  if ratio_m == blank
+    if first.image_mobile != blank
+      assign ratio_m = first.image_mobile.aspect_ratio
+    elsif first.image != blank
+      assign ratio_m = first.image.aspect_ratio
+    endif
+  endif
+-%}
+<div class="oa oa-hero" data-oa-slider style="{% if ratio_d != blank %}--ratio-d: {{ ratio_d }};{% endif %}{% if ratio_m != blank %} --ratio-m: {{ ratio_m }};{% endif %}">
   <div class="swiper" data-oa-swiper='{{ cfg }}'>
     <div class="swiper-wrapper">
       {%- for block in section.blocks -%}
@@ -44,8 +59,8 @@
 {
   "name": "Oasis · Hero",
   "settings": [
-    { "type": "text", "id": "ratio_desktop", "label": "Proporção desktop (largura/altura)", "default": "1470/610" },
-    { "type": "text", "id": "ratio_mobile", "label": "Proporção mobile (largura/altura)", "default": "3/4" },
+    { "type": "text", "id": "ratio_desktop", "label": "Proporção desktop (largura/altura)", "info": "Vazio = usa a proporção da própria imagem do 1º slide" },
+    { "type": "text", "id": "ratio_mobile", "label": "Proporção mobile (largura/altura)", "info": "Vazio = usa a proporção da imagem mobile do 1º slide" },
     { "type": "range", "id": "autoplay", "label": "Autoplay (segundos, 0 = desligado)", "min": 0, "max": 10, "step": 1, "default": 5 },
     { "type": "checkbox", "id": "fade", "label": "Transição fade", "default": false }
   ],

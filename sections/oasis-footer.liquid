@@ -20,8 +20,8 @@
       {%- endif -%}
     </div>
 
-    <div class="oa-footer__contact">
-      <h4 class="oa-footer__h">{{ s.contact_title }}</h4>
+    <details class="oa-footer__contact oa-footer__acc" open>
+      <summary class="oa-footer__h">{{ s.contact_title }}</summary>
       <ul>
         {%- if s.whatsapp != blank -%}
           {%- assign wa = s.whatsapp | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | remove: '+' -%}
@@ -34,17 +34,17 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="m2 6 10 7 10-7"/></svg><a href="mailto:{{ s.email }}" style="word-break: break-all;">{{ s.email }}</a></li>
         {%- endif -%}
       </ul>
-    </div>
+    </details>
 
     {%- for block in section.blocks -%}
-      <div {{ block.shopify_attributes }}>
-        <h4 class="oa-footer__h">{{ block.settings.title | default: block.settings.menu.title }}</h4>
+      <details class="oa-footer__acc" open {{ block.shopify_attributes }}>
+        <summary class="oa-footer__h">{{ block.settings.title | default: block.settings.menu.title }}</summary>
         <ul>
           {%- for link in block.settings.menu.links -%}
             <li><a href="{{ link.url }}">{{ link.title }}</a></li>
           {%- endfor -%}
         </ul>
-      </div>
+      </details>
     {%- endfor -%}
   </div>
 
