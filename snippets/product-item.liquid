@@ -228,9 +228,7 @@
               -%}
               {%- if oa_card_video != blank and oa_card_video.sources -%}
                 {%- assign oa_vsrc = oa_card_video.sources | where: 'mime_type', 'video/mp4' | first | default: oa_card_video.sources[0] -%}
-                <video class="oa-card-video" muted loop playsinline preload="none" data-src="{{ oa_vsrc.url }}"
-                  {% if card_product.featured_media %}poster="{{ card_product.featured_media | image_url: width: 600 }}"{% endif %}
-                  aria-hidden="true"></video>
+                <oa-card-video class="oa-card-video" data-src="{{ oa_vsrc.url }}" aria-hidden="true"></oa-card-video>
               {%- endif -%}
             </a>
           {%- else -%}

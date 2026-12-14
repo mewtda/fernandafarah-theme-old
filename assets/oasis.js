@@ -104,39 +104,50 @@
     }, { threshold: 0 }).observe(bar);
   }
 
-  // Cards com vídeo (metafield custom.video): carrega e toca só quando visível
+  // Cards com vídeo (metafield custom.video). O <video> fica num shadow DOM para que o
+  // código de swatches do tema (que esconde/mostra qualquer <video> do card) não interfira.
   var cio = 'IntersectionObserver' in window
     ? new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
-          var v = e.target;
+          var v = e.target.video;
+          if (!v) return;
           if (e.isIntersecting) {
-            if (!v.src && v.dataset.src) v.src = v.dataset.src;
+            if (!v.src && e.target.dataset.src) v.src = e.target.dataset.src;
             v.muted = true;
             var p = v.play(); if (p && p.catch) p.catch(function () {});
           } else if (!v.paused) { v.pause(); }
         });
       }, { rootMargin: '200px 0px', threshold: 0.1 })
     : null;
-  function initCardVideos(root) {
-    root.querySelectorAll('video.oa-card-video:not([data-oa])').forEach(function (v) {
-      v.setAttribute('data-oa', '');
-      v.addEventListener('playing', function () { v.classList.add('is-playing'); });
-      if (cio) cio.observe(v); else { v.src = v.dataset.src; }
+  if (window.customElements && !customElements.get('oa-card-video')) {
+    customElements.define('oa-card-video', class extends HTMLElement {
+      connectedCallback() {
+        if (!this.video) {
+          var root = this.attachShadow({ mode: 'open' });
+          root.innerHTML = '<style>:host{display:block}video{width:100%;height:100%;object-fit:cover;display:block}</style><video muted loop playsinline preload="none"></video>';
+          this.video = root.querySelector('video');
+          this.video.muted = true;
+          var host = this;
+          this.video.addEventListener('playing', function () { host.classList.add('is-playing'); });
+        }
+        if (cio) cio.observe(this);
+        else { this.video.src = this.dataset.src; this.video.play().catch(function () {}); }
+      }
+      disconnectedCallback() { if (cio) cio.unobserve(this); }
     });
   }
-  document.addEventListener('oa:refresh-videos', function () { initCardVideos(document); });
   // ao escolher outra cor no card, mostra a foto da cor no lugar do vídeo
   document.addEventListener('click', function (e) {
+    if (!e.isTrusted) return; // o tema dispara cliques sintéticos na cor ativa ao carregar
     var sw = e.target.closest && e.target.closest('.product__color-swatches--js');
     if (!sw) return;
     var card = sw.closest('.product-item');
-    var v = card && card.querySelector('video.oa-card-video');
-    if (v) { v.classList.add('is-off'); v.pause(); }
+    var v = card && card.querySelector('oa-card-video');
+    if (v) { v.classList.add('is-off'); if (v.video) v.video.pause(); }
   }, true);
 
   function initAll(root) {
     root = root || document;
-    initCardVideos(root);
     if (root === document) initFloatFilter();
     initFooter(root);
     initVideos(root);
@@ -156,12 +167,4 @@
     initAll();
   }
   document.addEventListener('shopify:section:load', function (e) { initAll(e.target); });
-})();
-(function () {
-  if (!('MutationObserver' in window)) return;
-  var t;
-  new MutationObserver(function () {
-    clearTimeout(t);
-    t = setTimeout(function () { document.dispatchEvent(new CustomEvent('oa:refresh-videos')); }, 150);
-  }).observe(document.documentElement, { childList: true, subtree: true });
 })();
