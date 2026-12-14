@@ -6,12 +6,22 @@
   Troca ao mudar de variante. Parâmetros: product, section.
   Usado em snippets/buy-buttons.liquid.
 {%- endcomment -%}
-{%- capture pre_venda_entries -%}
-  {%- for v in product.variants -%}
-    {%- assign pv = v.metafields.convertria.pre_venda.value -%}
-    {%- if pv and pv.ativa -%}"{{ v.id }}":{"data":{{ pv.data_chegada | json }},"disponivel":{{ v.available | json }}},{%- endif -%}
-  {%- endfor -%}
-{%- endcapture -%}
+{%- liquid
+  assign pre_venda_entries = ''
+  for v in product.variants
+    assign pv = v.metafields.convertria.pre_venda.value
+    if pv and pv.ativa
+      assign pv_data = pv.data_chegada | json
+      assign pv_disp = v.available | json
+      assign pv_item = '"' | append: v.id | append: '": { "data": ' | append: pv_data | append: ', "disponivel": ' | append: pv_disp | append: ' },'
+      assign pre_venda_entries = pre_venda_entries | append: pv_item
+    endif
+  endfor
+  assign pv_textos = shop.metafields.convertria.pre_venda_textos.value | json
+  if pv_textos == blank or pv_textos == 'null'
+    assign pv_textos = '{}'
+  endif
+-%}
 {%- if pre_venda_entries != blank -%}
   <input type="hidden" name="properties[Pré-venda]" value="" data-pre-venda-input disabled>
   <div class="pre-venda-aviso" data-pre-venda hidden>
@@ -28,7 +38,7 @@
       var variantes = { {{ pre_venda_entries }} };
       var textos = Object.assign(
         { mensagem: 'Pré Venda: Envio em {dias}', mensagem_hoje: 'Pré Venda: Envio hoje', propriedade: 'Envio em {data}' },
-        {{ shop.metafields.convertria.pre_venda_textos.value | json | default: '{}' }} || {}
+        ({{ pv_textos }}) || {}
       );
       var script = document.currentScript;
       var form = script && script.closest('form');

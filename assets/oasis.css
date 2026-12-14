@@ -216,10 +216,11 @@ body { color: var(--oa-text); }
 
 /* Favoritos (marcador) no canto superior esquerdo */
 .product-item__action {
+  position: absolute !important; display: block !important;
   top: 10px !important; left: 10px !important; right: auto !important; bottom: auto !important;
   visibility: visible !important; opacity: 1 !important; z-index: 7;
 }
-.product-item__action .product-item__button-action { position: static !important; }
+.product-item__action .product-item__button-action { position: static !important; display: flex !important; }
 .product-item__button-wishlist {
   width: 26px !important; height: 26px !important; background: transparent !important;
   box-shadow: none !important; color: #8a8a8a !important; border: 0 !important;
