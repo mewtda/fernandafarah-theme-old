@@ -20,13 +20,30 @@
   {%- capture slides -%}
     {%- if col != blank and col.products_count > 0 -%}
       {%- for product in col.products limit: limit -%}
-        <div class="swiper-slide">{% render 'oasis-product-card', product: product, installments: s.installments, show_sizes: s.show_sizes %}</div>
+        <div class="swiper-slide">
+          {%- render 'product-item',
+            card_product: product,
+            section_id: section.id,
+            container: 'fluid_container',
+            colunm: s.columns,
+            colunm_mobile: 2,
+            padding: 16,
+            template_enable_action: true,
+            template_enable_product_vendor: true,
+            template_enable_rate: true,
+            template_enable_product_short_description: true,
+            template_enable_color_swatches: true,
+            template_enable_price: true,
+            template_enable_product_badges: true,
+            template_enable_add_cart: true
+          -%}
+        </div>
       {%- endfor -%}
     {%- else -%}
       {%- for i in (1..4) -%}
         <div class="swiper-slide">
-          <div class="oa-card"><div class="oa-card__media">{{ 'product-apparel-1' | placeholder_svg_tag }}</div>
-          <div class="oa-card__info"><h3 class="oa-card__name">Nome do produto</h3><div class="oa-card__price"><b>{{ 99900 | money }}</b></div></div></div>
+          <div style="aspect-ratio: 2/3; background: #f4f4f4;">{{ 'product-apparel-1' | placeholder_svg_tag }}</div>
+          <p class="product-item__name" style="margin: 12px 0 4px;">Nome do produto</p><p style="margin: 0; font-size: 13px;">{{ 99900 | money }}</p>
         </div>
       {%- endfor -%}
     {%- endif -%}
@@ -76,8 +93,6 @@
     { "type": "text", "id": "text", "label": "Texto abaixo do título" },
     { "type": "text", "id": "side_left", "label": "Spotlight: palavra à esquerda", "default": "PERFECT" },
     { "type": "text", "id": "side_right", "label": "Spotlight: palavra à direita", "default": "WHITE" },
-    { "type": "checkbox", "id": "show_sizes", "label": "Mostrar tamanhos no hover", "default": true },
-    { "type": "range", "id": "installments", "label": "Parcelas sem juros no card (0 = oculto)", "min": 0, "max": 12, "step": 1, "default": 0 },
     { "type": "text", "id": "button_label", "label": "Texto do link 'ver todos'" },
     { "type": "range", "id": "padding_top", "label": "Espaço acima", "min": 0, "max": 120, "step": 4, "default": 16, "unit": "px" },
     { "type": "range", "id": "padding_bottom", "label": "Espaço abaixo", "min": 0, "max": 120, "step": 4, "default": 40, "unit": "px" }

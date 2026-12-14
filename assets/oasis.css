@@ -52,7 +52,7 @@
 
 /* ---------------- Top bar ---------------- */
 .oa-topbar { background: #fff; border-bottom: 1px solid #eee; font-size: 11px; text-transform: uppercase; color: #000; }
-.oa-topbar__inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 30px; padding: 0 32px; }
+.oa-topbar__inner { display: grid; grid-template-columns: 1fr 2fr 1fr; align-items: center; min-height: 30px; padding: 0 32px; }
 .oa-topbar__msgs { grid-column: 2; position: relative; text-align: center; height: 30px; overflow: hidden; }
 .oa-topbar__msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .6s; white-space: nowrap; }
 .oa-topbar__msg.is-active { opacity: 1; }
@@ -135,26 +135,6 @@
   .oa-spot__wrap { order: 2; }
 }
 
-/* Card de produto */
-.oa-card { position: relative; display: block; }
-.oa-card__media { position: relative; display: block; aspect-ratio: 2/3; overflow: hidden; background: #f4f4f4; }
-.oa-card__media img { position: absolute; inset: 0; transition: opacity .5s ease; }
-.oa-card__media img + img { opacity: 0; }
-@media (hover: hover) { .oa-card:hover .oa-card__media img + img { opacity: 1; } }
-.oa-card__badge { position: absolute; top: 10px; left: 10px; z-index: 2; background: #fff; color: var(--oa-text); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; padding: 3px 8px; }
-.oa-card__badge--off { background: var(--oa-brown); color: #fff; }
-.oa-card__sizes { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 10px; background: rgba(255,255,255,.85); opacity: 0; transform: translateY(100%); transition: all .35s ease; }
-@media (hover: hover) { .oa-card:hover .oa-card__sizes { opacity: 1; transform: none; } }
-.oa-card__sizes a, .oa-card__sizes span { font-size: 10px; font-weight: 500; line-height: 22px; padding: 0 10.5px; background: var(--oa-light); color: var(--oa-brown); }
-.oa-card__sizes a:hover { background: var(--oa-brown); color: #fff; }
-.oa-card__sizes .is-off { opacity: .4; text-decoration: line-through; }
-.oa-card__info { padding-top: 12px; }
-.oa-card__name { font-size: 14px; font-weight: 400; color: var(--oa-text); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0 0 6px; }
-.oa-card__price { font-size: 13px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
-.oa-card__price s { color: #555; letter-spacing: .03em; font-weight: 400; }
-.oa-card__price b { font-weight: 500; color: var(--oa-text); }
-.oa-card__inst { font-size: 12px; color: var(--oa-grey); margin-top: 3px; }
-
 /* ---------------- Banners divididos ---------------- */
 .oa-split { display: grid; grid-template-columns: repeat(var(--cols, 2), 1fr); }
 @media (max-width: 767px) { .oa-split { grid-template-columns: 1fr; } }
@@ -209,3 +189,10 @@ body { color: var(--oa-text); }
 .btn-primary, .button-primary, button[name="add"] { border-radius: 0 !important; }
 /* Títulos de produto do tema em caixa alta e cinza claro na página de produto (como na Oasis) */
 .product__title, .product-title h1 { font-weight: 300; letter-spacing: .02em; text-transform: uppercase; }
+
+/* Card de produto do tema: bolinhas de cor em cima (logo abaixo da foto, antes do nome) */
+.product-item__information { display: flex; flex-direction: column; }
+.product-item__information > .product__color-swatches { order: -1; margin-top: 0 !important; margin-bottom: 10px; }
+.product-item__information > style { display: none; }
+.oa-products .product-item, .oa-products .swiper-slide { height: auto; }
+.product-item__name { font-family: var(--oa-font); font-size: 14px; font-weight: 400; color: var(--oa-text); }

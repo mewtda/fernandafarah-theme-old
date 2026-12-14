@@ -4,6 +4,7 @@
   - manda a propriedade "Pré-venda: Envio em DD/MM/AAAA" junto com o item (carrinho, checkout e pedido).
   Os textos vêm do metafield da loja convertria.pre_venda_textos (editados no app, aba Configurações).
   Troca ao mudar de variante. Parâmetros: product, section.
+  Usado em snippets/buy-buttons.liquid.
 {%- endcomment -%}
 {%- capture pre_venda_entries -%}
   {%- for v in product.variants -%}

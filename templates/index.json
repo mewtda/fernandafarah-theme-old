@@ -121,8 +121,6 @@
         "text": "",
         "side_left": "PERFECT",
         "side_right": "WHITE",
-        "show_sizes": true,
-        "installments": 0,
         "button_label": "",
         "padding_top": 16,
         "padding_bottom": 40
@@ -139,8 +137,6 @@
         "text": "",
         "side_left": "PERFECT",
         "side_right": "DRESS",
-        "show_sizes": true,
-        "installments": 0,
         "button_label": "",
         "padding_top": 40,
         "padding_bottom": 40
@@ -157,8 +153,6 @@
         "text": "",
         "side_left": "",
         "side_right": "",
-        "show_sizes": true,
-        "installments": 0,
         "button_label": "",
         "padding_top": 16,
         "padding_bottom": 40
