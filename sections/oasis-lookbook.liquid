@@ -19,8 +19,15 @@
       {%- assign feat_media = feat_variant.featured_media | default: feat.featured_media -%}
       {%- assign feat_url = feat_variant.url | default: feat.url -%}
       <a href="{{ feat_url }}" class="oa-lookbook__video oa-lookbook__feature oa-reveal">
-        {%- if feat_media -%}
+        {%- assign feat_videos = feat.metafields.custom.video.value -%}
+        {%- assign feat_video = feat_videos | first -%}
+        {%- if s.feature_use_video and feat_video != blank and feat_video.sources -%}
+          {{ feat_video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', image_size: '900x' }}
+        {%- elsif feat_media -%}
           {{ feat_media | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 30vw, 100vw', widths: '500, 750, 1000', alt: feat.title }}
+        {%- endif -%}
+        {%- if s.feature_logo and settings.logo_on_transparent != blank -%}
+          <span class="oa-lookbook__logo">{{ settings.logo_on_transparent | image_url: width: 400 | image_tag: loading: 'lazy', alt: shop.name }}</span>
         {%- endif -%}
         <span class="oa-lookbook__feature-info">
           <span class="oa-lookbook__feature-name">{{ feat.title }}{% if feat_variant %} · {{ feat_variant.option1 | capitalize }}{% endif %}</span>
@@ -63,6 +70,9 @@
             {%- else -%}
               {{ 'product-apparel-2' | placeholder_svg_tag }}
             {%- endif -%}
+            {%- if b.show_logo and settings.logo_on_transparent != blank -%}
+              <span class="oa-lookbook__logo">{{ settings.logo_on_transparent | image_url: width: 400 | image_tag: loading: 'lazy', alt: shop.name }}</span>
+            {%- endif -%}
           {%- if look_link != blank -%}</a>{%- else -%}</div>{%- endif -%}
         {%- endfor -%}
       </div>
@@ -83,6 +93,8 @@
     { "type": "product", "id": "feature_product", "label": "Produto em destaque", "info": "Se escolhido, aparece no lugar do vídeo" },
     { "type": "text", "id": "feature_variant", "label": "ID da variante (opcional)", "info": "Usa a foto dessa variante, ex.: a cor bege" },
     { "type": "text", "id": "feature_label", "label": "Texto do link", "default": "SHOP NOW" },
+    { "type": "checkbox", "id": "feature_use_video", "label": "Usar o vídeo do produto (metafield custom.video)", "default": true },
+    { "type": "checkbox", "id": "feature_logo", "label": "Logo sobre o destaque", "default": false },
     { "type": "video", "id": "video", "label": "Vídeo vertical (upload Shopify)" },
     { "type": "url", "id": "video_url", "label": "Ou URL direta do vídeo (.mp4)" },
     { "type": "image_picker", "id": "video_image", "label": "Ou imagem vertical" },
@@ -100,7 +112,8 @@
         { "type": "product", "id": "product", "label": "Produto" },
         { "type": "range", "id": "media_index", "label": "Qual foto do produto", "min": 1, "max": 12, "step": 1, "default": 1 },
         { "type": "image_picker", "id": "image", "label": "Ou imagem própria", "info": "Substitui a foto do produto" },
-        { "type": "url", "id": "link", "label": "Link (padrão: o produto)" }
+        { "type": "url", "id": "link", "label": "Link (padrão: o produto)" },
+        { "type": "checkbox", "id": "show_logo", "label": "Logo da marca sobre a foto", "default": false }
       ]
     }
   ],

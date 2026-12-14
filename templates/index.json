@@ -74,7 +74,8 @@
           "settings": {
             "product": "vestido-longo-em-malha-frente-unica-pala-drapeada",
             "media_index": 1,
-            "link": ""
+            "link": "",
+            "show_logo": true
           }
         },
         "l4": {
@@ -99,7 +100,9 @@
         "link": "",
         "feature_product": "vestido-longo-em-chiffon-com-renda-coracao",
         "feature_variant": "68700464447797",
-        "feature_label": "SHOP NOW"
+        "feature_label": "SHOP NOW",
+        "feature_use_video": true,
+        "feature_logo": false
       }
     },
     "highlight": {
