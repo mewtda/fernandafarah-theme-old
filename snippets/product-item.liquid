@@ -88,6 +88,14 @@
       {% if template_enable_image != false %}
         <div class="product-item__inner hover-effect overflow-hidden relative{% if type == 'list' or type == 'sticky' or type == 'bundle' %} col-w-custom{% endif %} {%if show_secondary_image == false %}{%if zoom_and_glide_effect %}zoom-glide-effect {% endif %}{% endif %}">
           {% assign product_media = card_product.featured_media %}
+          {%- comment -%} Oasis: card mostra só foto; se a 1ª mídia for vídeo, usa a 1ª imagem {%- endcomment -%}
+          {%- if product_media.media_type != 'image' -%}
+            {%- assign product_media = card_product.media | where: 'media_type', 'image' | first | default: product_media -%}
+          {%- endif -%}
+          {%- liquid
+            assign oa_card_images = card_product.media | where: 'media_type', 'image'
+            assign oa_second_image = oa_card_images[1]
+          -%}
           {% comment %} Case product has image {% endcomment %}
           {%- if product_media -%}
             {%- liquid
@@ -128,7 +136,7 @@
                 href="{{ card_product.url | within: collection }}"
               {% endif %}
               aria-label="{{ card_product.title }}"
-              class="product__media product-item__media--ratio rounded block{% if card_product.media[1] != blank and show_secondary_image %} show_secondary{% endif %}"
+              class="product__media product-item__media--ratio rounded block{% if oa_second_image != blank and show_secondary_image %} show_secondary{% endif %}"
               style="--aspect-ratio: {{ ratio }};"
             >
               {% if type_video %}
@@ -216,20 +224,12 @@
                   sizes: sizes
                 %}
                 {%- liquid
-                  if card_product.media[1] != blank and show_secondary_image
-                    assign alt_features = card_product.media[1].alt | default: card_product.title | escape
-                    render 'responsive-image', type: 'product', class: 'secondary-image opacity-0 product-image', image: card_product.media[1], image_alt: alt_features, container: container, colunm: colunm, colunm_mobile: colunm_mobile, padding: padding, custom_widths: custom_widths, sizes: sizes
+                  if oa_second_image != blank and show_secondary_image
+                    assign alt_features = oa_second_image.alt | default: card_product.title | escape
+                    render 'responsive-image', type: 'product', class: 'secondary-image opacity-0 product-image', image: oa_second_image, image_alt: alt_features, container: container, colunm: colunm, colunm_mobile: colunm_mobile, padding: padding, custom_widths: custom_widths, sizes: sizes
                   endif
                 -%}
               {% endif %}
-              {%- liquid
-                assign oa_card_videos = card_product.metafields.custom.video.value
-                assign oa_card_video = oa_card_videos | first
-              -%}
-              {%- if oa_card_video != blank and oa_card_video.sources -%}
-                {%- assign oa_vsrc = oa_card_video.sources | where: 'mime_type', 'video/mp4' | first | default: oa_card_video.sources[0] -%}
-                <oa-card-video class="oa-card-video" data-src="{{ oa_vsrc.url }}" aria-hidden="true"></oa-card-video>
-              {%- endif -%}
             </a>
           {%- else -%}
             {% comment %} Case product has no image show placeholder {% endcomment %}
