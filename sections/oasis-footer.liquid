@@ -1,6 +1,19 @@
-{%- comment -%} OASIS — rodapé: newsletter, contato, 3 colunas de links, selos e barra inferior {%- endcomment -%}
+{%- comment -%} OASIS — rodapé: logo, newsletter, contato, colunas de links, selos e barra inferior {%- endcomment -%}
 {%- assign s = section.settings -%}
+{%- assign footer_logo = s.logo | default: settings.logo -%}
 <footer class="oa oa-footer">
+  {%- if s.show_logo -%}
+    <div class="oa-footer__brand">
+      <a href="{{ routes.root_url }}" class="oa-footer__logo" style="--oa-logo-w: {{ s.logo_width }}px;">
+        {%- if footer_logo != blank -%}
+          {{ footer_logo | image_url: width: 600 | image_tag: loading: 'lazy', alt: shop.name, sizes: '(max-width: 767px) 60vw, 300px' }}
+        {%- else -%}
+          <span class="oa-footer__wordmark">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+      {%- if s.tagline != blank -%}<p class="oa-footer__tagline">{{ s.tagline }}</p>{%- endif -%}
+    </div>
+  {%- endif -%}
   <div class="oa-footer__cols">
     <div class="oa-footer__news-col oa-footer__news">
       <h4 class="oa-footer__h">{{ s.news_title }}</h4>
@@ -52,7 +65,16 @@
     <div>{{ s.bottom_left }}</div>
     {%- assign year = 'now' | date: '%Y' -%}
     <div>{{ s.bottom_center | replace: '[ano]', year }}</div>
-    <div>{{ s.bottom_right }}</div>
+    <div class="oa-footer__bottom-right">
+      {%- if s.bottom_right != blank -%}<span>{{ s.bottom_right }}</span>{%- endif -%}
+      {%- if s.payment_enable and shop.enabled_payment_types != empty -%}
+        <ul class="oa-footer__payments" aria-label="Formas de pagamento">
+          {%- for type in shop.enabled_payment_types -%}
+            <li>{{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
   </div>
 </footer>
 
@@ -65,6 +87,11 @@
 {
   "name": "Oasis · Rodapé",
   "settings": [
+    { "type": "header", "content": "Logo" },
+    { "type": "checkbox", "id": "show_logo", "label": "Mostrar logo", "default": true },
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Se vazio, usa o logo do tema" },
+    { "type": "range", "id": "logo_width", "label": "Largura do logo", "min": 80, "max": 400, "step": 10, "unit": "px", "default": 200 },
+    { "type": "text", "id": "tagline", "label": "Frase abaixo do logo" },
     { "type": "header", "content": "Newsletter" },
     { "type": "text", "id": "news_title", "label": "Título", "default": "RECEBA AS NOVIDADES" },
     { "type": "text", "id": "news_placeholder", "label": "Placeholder", "default": "Qual seu e-mail?" },
@@ -80,7 +107,8 @@
     { "type": "header", "content": "Barra inferior" },
     { "type": "text", "id": "bottom_left", "label": "Texto à esquerda", "default": "FERNANDA FARAH | CNPJ 00.000.000/0000-00" },
     { "type": "text", "id": "bottom_center", "label": "Texto central", "info": "Use [ano] para o ano atual", "default": "Todos os direitos reservados – Copyright [ano]" },
-    { "type": "text", "id": "bottom_right", "label": "Texto à direita" }
+    { "type": "text", "id": "bottom_right", "label": "Texto à direita" },
+    { "type": "checkbox", "id": "payment_enable", "label": "Mostrar formas de pagamento", "default": true }
   ],
   "blocks": [
     {
