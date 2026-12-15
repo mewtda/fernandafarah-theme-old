@@ -112,6 +112,8 @@
         "link": "shopify://collections/novidades",
         "label": "EXPLORE A COLEÇÃO RÉVEILLON",
         "text_color": "#ffffff",
+        "desktop_layout": "centered",
+        "centered_width": 640,
         "ratio_desktop": "1470/520",
         "ratio_mobile": "",
         "padding_top": 56,

@@ -1,7 +1,14 @@
 {%- comment -%} OASIS — imagem full width com link sublinhado central {%- endcomment -%}
 {%- liquid
   assign s = section.settings
+  assign centered = false
+  if s.desktop_layout == 'centered' and s.image != blank
+    assign centered = true
+  endif
   assign ratio_d = s.ratio_desktop
+  if centered
+    assign ratio_d = s.image.aspect_ratio
+  endif
   if ratio_d == blank and s.image != blank
     assign ratio_d = s.image.aspect_ratio
   endif
@@ -9,8 +16,11 @@
   if ratio_m == blank and s.image_mobile != blank
     assign ratio_m = s.image_mobile.aspect_ratio
   endif
+  if ratio_m == blank and centered
+    assign ratio_m = s.image.aspect_ratio
+  endif
 -%}
-<section class="oa oa-highlight oa-reveal" style="--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px; {% if ratio_d != blank %}--ratio-d: {{ ratio_d }};{% endif %} {% if ratio_m != blank %}--ratio-m: {{ ratio_m }};{% endif %}">
+<section class="oa oa-highlight oa-reveal{% if centered %} oa-highlight--centered{% endif %}" style="{% if centered %}--hl-w: {{ s.centered_width }}px; {% endif %}--pt: {{ s.padding_top }}px; --pb: {{ s.padding_bottom }}px; {% if ratio_d != blank %}--ratio-d: {{ ratio_d }};{% endif %} {% if ratio_m != blank %}--ratio-m: {{ ratio_m }};{% endif %}">
   <a href="{{ s.link | default: '#' }}" class="oa-highlight__media">
     {%- if s.image != blank -%}
       <picture>
@@ -35,7 +45,12 @@
     { "type": "url", "id": "link", "label": "Link" },
     { "type": "text", "id": "label", "label": "Texto do link", "default": "EXPLORE A COLEÇÃO" },
     { "type": "color", "id": "text_color", "label": "Cor do texto", "default": "#ffffff" },
-    { "type": "text", "id": "ratio_desktop", "label": "Proporção desktop", "default": "1470/646" },
+    { "type": "select", "id": "desktop_layout", "label": "Desktop", "options": [
+      { "value": "full", "label": "Largura total (recortada)" },
+      { "value": "centered", "label": "Foto inteira centralizada" }
+    ], "default": "full" },
+    { "type": "range", "id": "centered_width", "label": "Largura da foto centralizada (desktop)", "min": 400, "max": 1000, "step": 20, "default": 640, "unit": "px" },
+    { "type": "text", "id": "ratio_desktop", "label": "Proporção desktop", "info": "Usada só no modo largura total", "default": "1470/646" },
     { "type": "text", "id": "ratio_mobile", "label": "Proporção mobile", "default": "4/5" },
     { "type": "range", "id": "padding_top", "label": "Espaço acima", "min": 0, "max": 120, "step": 4, "default": 56, "unit": "px" },
     { "type": "range", "id": "padding_bottom", "label": "Espaço abaixo", "min": 0, "max": 120, "step": 4, "default": 0, "unit": "px" }

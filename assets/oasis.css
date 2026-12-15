@@ -457,6 +457,11 @@ quick-add-sizes.qas--inline .qas__size[disabled] { opacity: .55; text-decoration
 
 /* destaque: foto vertical enquadrada mais para cima */
 .oa-highlight__media img { object-position: center 22%; }
+/* destaque: foto inteira centralizada no desktop; no mobile ocupa a largura toda, sem recorte */
+@media (min-width: 768px) {
+  .oa-highlight--centered .oa-highlight__media { width: min(var(--hl-w, 640px), calc(100% - 2 * var(--oa-gutter, 16px))); margin: 0 auto; }
+}
+.oa-highlight--centered .oa-highlight__media img { object-position: center; }
 
 /* Lookbook: logo da marca sobre a foto (como a Oasis) */
 .oa-lookbook__logo { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; pointer-events: none; }
