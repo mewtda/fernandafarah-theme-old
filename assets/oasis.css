@@ -590,3 +590,8 @@ oa-card-video[data-dup] { display: none !important; }
 @keyframes oaRainbow { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .oa-footer__dev::after { animation: none; } }
 @media (max-width: 767px) { .oa-footer__dev { font-size: 10px; } }
+
+/* Rodapé: selo Pode Trocar */
+.oa-footer .pode-trocar { color: inherit; font-size: 11px; white-space: nowrap; }
+.oa .pode-trocar img { width: 20px; height: 20px; object-fit: contain; }
+@media (max-width: 767px) { .oa-footer .pode-trocar { font-size: 10px; } }

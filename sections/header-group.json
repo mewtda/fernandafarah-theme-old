@@ -241,14 +241,6 @@
             "link": ""
           }
         },
-        "link_1": {
-          "type": "link",
-          "settings": {
-            "text": "FF·CLUB",
-            "link": "",
-            "icon": "club"
-          }
-        },
         "link_2": {
           "type": "link",
           "settings": {
@@ -270,7 +262,6 @@
         "msg_1",
         "msg_2",
         "msg_3",
-        "link_1",
         "link_2",
         "link_3"
       ],
