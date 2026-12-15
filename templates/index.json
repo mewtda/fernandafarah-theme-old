@@ -56,6 +56,7 @@
         "l1": {
           "type": "look",
           "settings": {
+            "image": "shopify://shop_images/reveillon27-look1.jpg",
             "product": "vestido-em-renda-com-peca-dourada",
             "media_index": 1,
             "link": ""
@@ -64,6 +65,7 @@
         "l2": {
           "type": "look",
           "settings": {
+            "image": "shopify://shop_images/reveillon27-look2.jpg",
             "product": "vestido-de-alcinha-em-renda-decote-bordado",
             "media_index": 5,
             "link": ""
@@ -72,6 +74,7 @@
         "l3": {
           "type": "look",
           "settings": {
+            "image": "shopify://shop_images/reveillon27-look3.jpg",
             "product": "vestido-longo-em-malha-frente-unica-pala-drapeada",
             "media_index": 1,
             "link": "",
@@ -81,6 +84,7 @@
         "l4": {
           "type": "look",
           "settings": {
+            "image": "shopify://shop_images/reveillon27-look4.jpg",
             "product": "conjunto-em-chiffon-com-blusa-de-gola-alta-e-saia-de-babados",
             "media_index": 1,
             "link": ""
@@ -95,7 +99,7 @@
       ],
       "settings": {
         "title": "RÉVEILLON 27",
-        "text": "Há uma luz que anuncia os recomeços. Uma coleção pensada para a última noite do ano: rendas, transparências e brilho em silhuetas fluidas, feitas para atravessar a virada com leveza e sofisticação.",
+        "text": "Uma coleção pensada para a última noite do ano: rendas e transparências, feitas para atravessar a virada com leveza e sofisticação.",
         "link_label": "",
         "link": "",
         "feature_product": "vestido-longo-em-chiffon-com-renda-coracao",
@@ -174,10 +178,11 @@
         "b1": {
           "type": "banner",
           "settings": {
-            "image": "shopify://shop_images/IMG_3733.jpg",
-            "link": "shopify://collections/alfaiataria",
-            "subheading": "NEW COLLECTION",
-            "heading": "ALFAIATARIA",
+            "image": "shopify://shop_images/novidades-desktop.jpg",
+            "image_mobile": "shopify://shop_images/novidades-mobile.jpg",
+            "link": "shopify://collections/novidades",
+            "subheading": "",
+            "heading": "NOVIDADES",
             "button_label": "SHOP NOW",
             "align": "left",
             "text_color": "#ffffff"
@@ -186,10 +191,11 @@
         "b2": {
           "type": "banner",
           "settings": {
-            "image": "shopify://shop_images/IMG_7594_1a2b5d26-8f7e-49e9-9cdf-d309cfb76a64.jpg",
-            "link": "shopify://collections/ao-mar",
+            "image": "shopify://shop_images/mais-vendidos-desktop.jpg",
+            "image_mobile": "shopify://shop_images/mais-vendidos-mobile.jpg",
+            "link": "shopify://collections/mais-vendidos",
             "subheading": "",
-            "heading": "AO MAR",
+            "heading": "MAIS VENDIDOS",
             "button_label": "SHOP NOW",
             "align": "left",
             "text_color": "#ffffff"
