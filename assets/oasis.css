@@ -578,3 +578,15 @@ html.open-sidebar .oa-float-filter, html.open-drawer .oa-float-filter { opacity:
 }
 
 oa-card-video[data-dup] { display: none !important; }
+
+/* Rodapé: crédito Mewtda (igual ao tema anterior) */
+.oa-footer__dev { position: relative; display: inline-flex; align-items: center; gap: 8px; color: inherit; font-size: 11px; padding-bottom: 4px; white-space: nowrap; text-decoration: none; }
+.oa .oa-footer__dev img { height: 26px; width: auto; transform: translateY(-6px); margin-bottom: -6px; }
+.oa-footer__dev::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; border-radius: 2px;
+  background: linear-gradient(90deg, #ff004c, #ff8a00, #ffe600, #2bd96b, #00b3ff, #6a5cff, #d24bff, #ff004c);
+  background-size: 200% 100%; animation: oaRainbow 3s linear infinite;
+}
+@keyframes oaRainbow { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .oa-footer__dev::after { animation: none; } }
+@media (max-width: 767px) { .oa-footer__dev { font-size: 10px; } }
