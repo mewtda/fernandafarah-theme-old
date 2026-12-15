@@ -220,13 +220,6 @@
     "oasis_topbar": {
       "type": "oasis-topbar",
       "blocks": {
-        "msg_1": {
-          "type": "message",
-          "settings": {
-            "text": "SEU LOOK CHEGA ATÉ VOCÊ ANTES DAS FESTAS",
-            "link": ""
-          }
-        },
         "msg_2": {
           "type": "message",
           "settings": {
@@ -259,7 +252,6 @@
         }
       },
       "block_order": [
-        "msg_1",
         "msg_2",
         "msg_3",
         "link_2",
