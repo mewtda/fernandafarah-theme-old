@@ -112,13 +112,14 @@
     "highlight": {
       "type": "oasis-highlight",
       "settings": {
-        "image": "shopify://shop_images/reveillon-explore.jpg",
+        "image": "shopify://shop_images/reveillon-explore-desktop.jpg",
+        "image_mobile": "shopify://shop_images/reveillon-explore.jpg",
         "link": "shopify://collections/novidades",
         "label": "EXPLORE A COLEÇÃO RÉVEILLON",
         "text_color": "#ffffff",
-        "desktop_layout": "centered",
+        "desktop_layout": "full",
         "centered_width": 640,
-        "ratio_desktop": "1470/520",
+        "ratio_desktop": "",
         "ratio_mobile": "",
         "padding_top": 56,
         "padding_bottom": 0

@@ -253,10 +253,10 @@ quick-add-sizes.qas--inline .qas__sizes { display: flex; flex-wrap: wrap; justif
 quick-add-sizes.qas--inline .qas__size {
   min-width: 0; height: 22px; padding: 0 10px; border: 0; border-radius: 0;
   font-family: var(--oa-font); font-size: 10px; font-weight: 500; line-height: 22px;
-  background: var(--oa-light); color: var(--oa-brown);
+  background: #fff; color: #000;
 }
-quick-add-sizes.qas--inline .qas__size.is-available { background: var(--oa-brown); color: #fff; }
-quick-add-sizes.qas--inline .qas__size.is-available:hover { background: var(--oa-brown-dark); }
+quick-add-sizes.qas--inline .qas__size.is-available { background: #000; color: #fff; }
+quick-add-sizes.qas--inline .qas__size.is-available:hover { background: #333; }
 quick-add-sizes.qas--inline .qas__size[disabled] { opacity: .55; text-decoration: line-through; }
 @media (hover: hover) and (min-width: 990px) {
   quick-add-sizes.qas--inline .qas__panel { opacity: 0; transform: translateY(100%); transition: opacity .3s, transform .3s; }
