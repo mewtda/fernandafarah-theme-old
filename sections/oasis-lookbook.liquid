@@ -21,7 +21,9 @@
       <a href="{{ feat_url }}" class="oa-lookbook__video oa-lookbook__feature oa-reveal">
         {%- assign feat_videos = feat.metafields.custom.video.value -%}
         {%- assign feat_video = feat_videos | first -%}
-        {%- if s.feature_use_video and feat_video != blank and feat_video.sources -%}
+        {%- if s.video != blank -%}
+          {{ s.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', image_size: '900x' }}
+        {%- elsif s.feature_use_video and feat_video != blank and feat_video.sources -%}
           {{ feat_video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', image_size: '900x' }}
         {%- elsif feat_media -%}
           {{ feat_media | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 30vw, 100vw', widths: '500, 750, 1000', alt: feat.title }}
@@ -95,7 +97,7 @@
     { "type": "text", "id": "feature_label", "label": "Texto do link", "default": "SHOP NOW" },
     { "type": "checkbox", "id": "feature_use_video", "label": "Usar o vídeo do produto (metafield custom.video)", "default": true },
     { "type": "checkbox", "id": "feature_logo", "label": "Logo sobre o destaque", "default": false },
-    { "type": "video", "id": "video", "label": "Vídeo vertical (upload Shopify)" },
+    { "type": "video", "id": "video", "label": "Vídeo vertical (upload Shopify)", "info": "Desktop e mobile: vídeo vertical 1080 × 1920 px (9:16), MP4, de preferência até 20 s. Com produto em destaque, este vídeo tem prioridade sobre o vídeo do produto." },
     { "type": "url", "id": "video_url", "label": "Ou URL direta do vídeo (.mp4)" },
     { "type": "image_picker", "id": "video_image", "label": "Ou imagem vertical", "info": "Desktop e mobile: 1080 × 1890 px (vertical, proporção 430/752)." },
     { "type": "text", "id": "title", "label": "Título", "default": "NOVA COLEÇÃO" },

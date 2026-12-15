@@ -6,7 +6,7 @@
   assign phrase = collection.metafields.custom.banner_text.value | default: s.phrase
 -%}
 <section class="oa oa-colhead">
-  {%- if banner != blank -%}
+  {%- if s.show_banner and banner != blank -%}
     <div class="oa-colhead__banner">
       <picture>
         {%- if banner_mobile != blank -%}<source media="(max-width: 767px)" srcset="{{ banner_mobile | image_url: width: 1080 }}">{%- endif -%}
@@ -28,6 +28,7 @@
 {
   "name": "Oasis · Topo coleção",
   "settings": [
+    { "type": "checkbox", "id": "show_banner", "label": "Mostrar banner no topo da coleção", "default": true },
     { "type": "paragraph", "content": "O banner usa, nesta ordem: metafield custom.banner da coleção, a imagem da coleção, ou a imagem padrão abaixo. A frase pode vir do metafield custom.banner_text." },
     { "type": "image_picker", "id": "fallback_image", "label": "Imagem padrão (desktop)", "info": "Desktop: 2400 × 490 px (faixa horizontal, proporção 1470/300). Deixe o principal no centro, pois cima e baixo podem ser cortados." },
     { "type": "image_picker", "id": "fallback_image_mobile", "label": "Imagem padrão (mobile)", "info": "Mobile: 1080 × 555 px (horizontal, proporção 390/200). Se vazio, usa a imagem desktop." },

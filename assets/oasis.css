@@ -595,3 +595,6 @@ oa-card-video[data-dup] { display: none !important; }
 .oa-footer .pode-trocar { color: inherit; font-size: 11px; white-space: nowrap; }
 .oa .pode-trocar img { width: 20px; height: 20px; object-fit: contain; }
 @media (max-width: 767px) { .oa-footer .pode-trocar { font-size: 10px; } }
+
+/* Topo da coleção sem banner: respiro acima do breadcrumb (desktop) */
+@media (min-width: 768px) { .oa-colhead__crumb:first-child { padding-top: 24px; } }

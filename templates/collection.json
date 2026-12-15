@@ -186,6 +186,7 @@
     "oasis_head": {
       "type": "oasis-collection-banner",
       "settings": {
+        "show_banner": false,
         "fallback_image": "shopify://shop_images/IMG_7289.jpg",
         "phrase": "EVERYTHING YOU NEED"
       }
