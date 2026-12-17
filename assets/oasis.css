@@ -623,3 +623,43 @@ variant-radios-detail .product-form__input input.option-disabled + .product__ite
     )
     no-repeat;
 }
+
+/* =========================================================
+   MOBILE — alvos de toque e botões flutuantes
+   ========================================================= */
+@media (max-width: 767px) {
+  /* Produto: tamanhos e cores fáceis de tocar */
+  variant-radios-detail .product__item-option {
+    min-height: 40px; min-width: 48px; justify-content: center; padding-top: 0; padding-bottom: 0;
+  }
+  variant-radios-detail .product__color-swatch { width: 30px !important; height: 30px !important; min-width: 30px; }
+  variant-radios-detail .product__color-swatch::before { content: ''; position: absolute; inset: -7px; }
+
+  /* Cards: chips de tamanho e bolinhas de cor com área de toque maior (sem mudar o visual) */
+  quick-add-sizes.qas--inline .qas__size { height: 24px; line-height: 24px; font-size: 10px; }
+  quick-add-sizes.qas--inline .qas__size::before { content: ''; position: absolute; inset: -6px -2px; }
+  .product-item__information > .product__color-swatches .product__color-swatches--js { position: relative; }
+  .product-item__information > .product__color-swatches .product__color-swatches--js::before {
+    content: ''; position: absolute; inset: -6px;
+  }
+
+  /* Bolinhas dos carrosséis */
+  .oa-dots .swiper-pagination-bullet { position: relative; }
+  .oa-dots .swiper-pagination-bullet::before { content: ''; position: absolute; inset: -10px -4px; }
+
+  /* Botões flutuantes (WhatsApp, vídeo, Filtrar): somem ao rolar para baixo e voltam ao
+     rolar para cima, para não cobrir preço/produtos */
+  .ff-wa, .video-floating-container, .oa-float-filter { transition: opacity .25s ease, transform .25s ease; }
+  html.oa-scroll-down .ff-wa:not(.is-open),
+  html.oa-scroll-down .video-floating-container,
+  html.oa-scroll-down .oa-float-filter.is-visible {
+    opacity: 0 !important; transform: translateY(24px) !important; pointer-events: none !important;
+  }
+}
+/* Com busca, filtro, menu ou carrinho abertos, os flutuantes saem da frente */
+html.open-search .ff-wa, html.open-drawer .ff-wa, html.open-sidebar .ff-wa,
+html.nav-open .ff-wa, html.open-minicart .ff-wa,
+html.open-search .video-floating-container, html.open-drawer .video-floating-container,
+html.open-sidebar .video-floating-container {
+  opacity: 0 !important; pointer-events: none !important;
+}

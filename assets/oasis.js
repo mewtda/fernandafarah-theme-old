@@ -169,6 +169,23 @@
     try { input.focus({ preventScroll: true }); } catch (err) {}
   });
 
+  // Mobile: marca quando o usuário está rolando para baixo (os botões flutuantes somem)
+  (function () {
+    var lastY = window.scrollY, ticking = false, html = document.documentElement;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        var y = window.scrollY, dy = y - lastY;
+        if (y < 150) html.classList.remove('oa-scroll-down');
+        else if (dy > 8) html.classList.add('oa-scroll-down');
+        else if (dy < -8) html.classList.remove('oa-scroll-down');
+        if (Math.abs(dy) > 8 || y < 150) lastY = y;
+        ticking = false;
+      });
+    }, { passive: true });
+  })();
+
   function initAll(root) {
     root = root || document;
     if (root === document) initFloatFilter();

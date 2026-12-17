@@ -95,6 +95,27 @@
           {%- liquid
             assign oa_card_images = card_product.media | where: 'media_type', 'image'
             assign oa_second_image = oa_card_images[1]
+
+            # Se a 1ª cor está esgotada, o card abre na cor disponível: mostra a foto dela
+            assign oa_sel = card_product.selected_or_first_available_variant
+            assign oa_color_names = settings.color_swatch_trigger | default: 'Cor' | split: ','
+            assign oa_color_pos = 0
+            for opt in card_product.options_with_values
+              assign oa_opt_name = opt.name | strip
+              for n in oa_color_names
+                assign oa_n = n | strip
+                if oa_opt_name == oa_n
+                  assign oa_color_pos = opt.position
+                endif
+              endfor
+            endfor
+            if oa_color_pos > 0 and oa_sel.featured_media != blank
+              assign oa_op = 'option' | append: oa_color_pos
+              if oa_sel[oa_op] != card_product.variants.first[oa_op]
+                assign product_media = oa_sel.featured_media
+                assign oa_second_image = nil
+              endif
+            endif
           -%}
           {% comment %} Case product has image {% endcomment %}
           {%- if product_media -%}

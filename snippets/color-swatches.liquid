@@ -112,10 +112,14 @@
         {%- for value in option.values -%}
           {%- liquid
             assign active = ''
-            if forloop.first == true
+            assign op = 'option' | append: option.position
+            comment
+              Cor ativa = cor da primeira variante disponível (antes era sempre a 1ª cor,
+              mesmo esgotada, e o card aparecia com todos os tamanhos riscados)
+            endcomment
+            if value == product.selected_or_first_available_variant[op]
               assign active = 'active'
             endif
-            assign op = 'option' | append: option.position
             assign variant = product.variants | where: op, value
             assign img = ''
             for i in variant
