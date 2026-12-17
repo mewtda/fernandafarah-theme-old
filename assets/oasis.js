@@ -152,6 +152,23 @@
     if (v) { v.classList.add('is-off'); if (v.video) v.video.pause(); }
   }, true);
 
+  // Produto: tocar em tamanho/cor não deve rolar a página. O clique no <label> foca o
+  // radio escondido (visually-hidden) e o navegador rola até ele; aqui marcamos o radio
+  // na mão, disparamos o change que o tema escuta e focamos sem rolar.
+  document.addEventListener('click', function (e) {
+    var label = e.target.closest && e.target.closest('label[for]');
+    if (!label || !label.closest('variant-radios-detail .product-form__input')) return;
+    var input = document.getElementById(label.htmlFor);
+    if (!input || input.type !== 'radio') return;
+    e.preventDefault();
+    if (!input.checked) {
+      input.checked = true;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    try { input.focus({ preventScroll: true }); } catch (err) {}
+  });
+
   function initAll(root) {
     root = root || document;
     if (root === document) initFloatFilter();

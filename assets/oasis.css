@@ -606,3 +606,20 @@ oa-card-video[data-dup] { display: none !important; }
 
 /* Topo da coleção sem banner: respiro acima do breadcrumb (desktop) */
 @media (min-width: 768px) { .oa-colhead__crumb:first-child { padding-top: 24px; } }
+
+/* Produto: tamanho indisponível bem visível (o risco padrão #ddd sumia no fundo cinza) */
+variant-radios-detail .product-form__input input.option-disabled + .product__item-option {
+  color: #b5b5b5;
+  background-color: #f4f4f4;
+  border-color: #e2e2e2;
+}
+variant-radios-detail .product-form__input input.option-disabled + .product__item-option::after {
+  background: linear-gradient(
+      to top left,
+      transparent calc(50% - 0.75px),
+      #8a8a8a calc(50% - 0.75px),
+      #8a8a8a calc(50% + 0.75px),
+      transparent calc(50% + 0.75px)
+    )
+    no-repeat;
+}
