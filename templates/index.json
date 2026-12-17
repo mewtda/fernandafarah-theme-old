@@ -17,7 +17,7 @@
           "settings": {
             "image": "shopify://shop_images/BANNER_DSK_d1a78242-350a-4ce6-9d27-c93ca012fe87.png",
             "image_mobile": "shopify://shop_images/BANNER_MOB_37155d01-4c2a-4d8b-89e1-3069a8857b3b.png",
-            "link": "shopify://collections/novidades",
+            "link": "shopify://collections/reveillon-27",
             "subheading": "",
             "heading": "",
             "button_label": "",
@@ -115,7 +115,7 @@
       "settings": {
         "image": "shopify://shop_images/reveillon-explore-desktop.jpg",
         "image_mobile": "shopify://shop_images/reveillon-explore.jpg",
-        "link": "shopify://collections/novidades",
+        "link": "shopify://collections/reveillon-27",
         "label": "EXPLORE A COLEÇÃO RÉVEILLON",
         "text_color": "#ffffff",
         "desktop_layout": "full",
@@ -130,7 +130,7 @@
       "type": "oasis-products",
       "settings": {
         "layout": "carousel",
-        "collection": "novidades",
+        "collection": "reveillon-27",
         "limit": 12,
         "columns": 4,
         "title": "",
