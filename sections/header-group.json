@@ -11,6 +11,59 @@
   "name": "t:sections.header.name",
   "type": "header",
   "sections": {
+    "oasis_topbar": {
+      "type": "oasis-topbar",
+      "blocks": {
+        "msg_2": {
+          "type": "message",
+          "settings": {
+            "text": "FRETE GRÁTIS ACIMA DE R$ 1800",
+            "link": ""
+          }
+        },
+        "msg_3": {
+          "type": "message",
+          "settings": {
+            "text": "10% OFF COM O CUPOM PRIMEIRACOMPRA",
+            "link": ""
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "text": "TROCA/DEVOLUÇÃO",
+            "link": "",
+            "icon": "exchange"
+          }
+        },
+        "link_pzYBef": {
+          "type": "link",
+          "settings": {
+            "text": "Ajuda",
+            "link": "",
+            "icon": "help"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "text": "AJUDA",
+            "link": "https://web.whatsapp.com/send?phone=5531971109057",
+            "icon": "help"
+          }
+        }
+      },
+      "block_order": [
+        "msg_2",
+        "msg_3",
+        "link_2",
+        "link_pzYBef",
+        "link_3"
+      ],
+      "settings": {
+        "change_every": 4
+      }
+    },
     "announcement_dawn": {
       "type": "announcement-dawn",
       "blocks": {
@@ -41,6 +94,7 @@
         "announcement_jtfydm",
         "announcement_2"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-4faf0e4d-27f4-4d02-bc51-617383bab1a9",
         "show_mobile": true,
@@ -53,8 +107,7 @@
         "letter_spacing": 5,
         "padding_top": 10,
         "padding_bottom": 10
-      },
-      "disabled": true
+      }
     },
     "top_bar_CbXNYj": {
       "type": "top-bar",
@@ -215,50 +268,6 @@
         "show_recently_viewed": false,
         "padding_top": 0,
         "padding_bottom": 0
-      }
-    },
-    "oasis_topbar": {
-      "type": "oasis-topbar",
-      "blocks": {
-        "msg_2": {
-          "type": "message",
-          "settings": {
-            "text": "FRETE GRÁTIS ACIMA DE R$ 1800",
-            "link": ""
-          }
-        },
-        "msg_3": {
-          "type": "message",
-          "settings": {
-            "text": "10% OFF COM O CUPOM PRIMEIRACOMPRA",
-            "link": ""
-          }
-        },
-        "link_2": {
-          "type": "link",
-          "settings": {
-            "text": "TROCA/DEVOLUÇÃO",
-            "link": "",
-            "icon": "exchange"
-          }
-        },
-        "link_3": {
-          "type": "link",
-          "settings": {
-            "text": "AJUDA",
-            "link": "https://web.whatsapp.com/send?phone=5531971109057",
-            "icon": "help"
-          }
-        }
-      },
-      "block_order": [
-        "msg_2",
-        "msg_3",
-        "link_2",
-        "link_3"
-      ],
-      "settings": {
-        "change_every": 4
       }
     }
   },
