@@ -36,14 +36,6 @@
             "icon": "exchange"
           }
         },
-        "link_pzYBef": {
-          "type": "link",
-          "settings": {
-            "text": "Ajuda",
-            "link": "",
-            "icon": "help"
-          }
-        },
         "link_3": {
           "type": "link",
           "settings": {
@@ -57,7 +49,6 @@
         "msg_2",
         "msg_3",
         "link_2",
-        "link_pzYBef",
         "link_3"
       ],
       "settings": {
