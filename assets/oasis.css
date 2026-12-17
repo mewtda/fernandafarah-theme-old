@@ -239,9 +239,10 @@ body { color: var(--oa-text); }
 .product-item__button-wishlist.active svg path, .product-item__button-wishlist.added svg path { fill: currentColor; }
 .product-item__button-wishlist .tooltip-content { display: none; }
 .product-item__button-quickview, .product-item__button-compare, .product-item__button-submit { display: none !important; }
-/* Badges (sale/novo etc.) no canto superior direito para não ficar atrás do favoritar */
-.product-item .product__badges { top: 10px !important; right: 10px !important; left: auto !important; align-items: flex-end; z-index: 6; }
-.product-item .product__badges > * { align-self: flex-end !important; }
+/* Badges (sale/novo etc.) à esquerda, logo abaixo do favoritar (direita = bolinhas de cor, base = tamanhos) */
+.product-item .product__badges { top: 42px !important; left: 10px !important; right: auto !important; align-items: flex-start; z-index: 6; }
+.product-item .product__badges > * { align-self: flex-start !important; }
+@media (max-width: 767px) { .product-item .product__badges { top: 36px !important; left: 6px !important; } }
 
 /* Tamanhos na base da foto (quick add inline) */
 quick-add-sizes.qas--inline .qas__toggle { display: none !important; }
