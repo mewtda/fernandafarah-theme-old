@@ -239,6 +239,9 @@ body { color: var(--oa-text); }
 .product-item__button-wishlist.active svg path, .product-item__button-wishlist.added svg path { fill: currentColor; }
 .product-item__button-wishlist .tooltip-content { display: none; }
 .product-item__button-quickview, .product-item__button-compare, .product-item__button-submit { display: none !important; }
+/* Badges (sale/novo etc.) no canto superior direito para não ficar atrás do favoritar */
+.product-item .product__badges { top: 10px !important; right: 10px !important; left: auto !important; align-items: flex-end; z-index: 6; }
+.product-item .product__badges > * { align-self: flex-end !important; }
 
 /* Tamanhos na base da foto (quick add inline) */
 quick-add-sizes.qas--inline .qas__toggle { display: none !important; }
@@ -335,10 +338,14 @@ quick-add-sizes.qas--inline .qas__size[disabled] { opacity: .55; text-decoration
   .sec__collection-main .btn-filter { border: 0 !important; min-width: 0; font-size: 14px; }
   .sec__collection-main .show-type-products { display: none !important; }
 }
-.sec__collection-main .load-more_button, .sec__collection-main [class*="load-more"] .btn, .sec__collection-main .btn-loadmore {
-  border-radius: 0 !important; background: #fff !important; color: #000 !important; border: 1px solid #000 !important;
+.sec__collection-main .load-more_button, .sec__collection-main [class*="load-more"] .btn, .sec__collection-main .btn-loadmore,
+.pagination-loadmore .actions-loadmore {
+  border-radius: 0 !important; background: #000 !important; color: #fff !important; border: 1px solid #000 !important;
   font-family: var(--oa-font); text-transform: uppercase; font-size: 12px; letter-spacing: .1em;
 }
+.pagination-loadmore .actions-loadmore:hover { background: #000 !important; color: #fff !important; }
+.pagination-loadmore .actions-loadmore::before, .pagination-loadmore .actions-loadmore::after { display: none !important; }
+.pagination-loadmore .actions-loadmore svg { color: #fff; }
 
 /* =========================================================
    PRODUTO
