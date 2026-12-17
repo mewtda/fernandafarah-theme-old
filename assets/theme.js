@@ -5380,7 +5380,13 @@ class SwatchFunctions extends SwatchInit {
         `[data-media-id="${this.dataset.section}-${this.currentVariant.featured_media.id}"]`
       );
       if (mediaElement) {
-        mediaElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (window.innerWidth <= 767) {
+          // Mobile: galeria é carrossel horizontal — rola só o carrossel, sem mexer na página
+          const gallery = mediaElement.closest('[id^="GalleryViewer"]');
+          if (gallery) gallery.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          mediaElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
       }
     }
   }
