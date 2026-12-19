@@ -1,8 +1,7 @@
 "use strict";
 
-const wishlist_items = JSON.parse(
-  localStorage.getItem("milano__wishlist-items")
-);
+// lida de novo a cada init: com a cliente logada, a lista muda depois da sincronização com a conta (ff-wishlist.js)
+let wishlist_items = null;
 const wishlistDiv = document.querySelector(".wishlist-page-main");
 var WishlistPageShopify = (function () {
   return {
@@ -14,6 +13,11 @@ var WishlistPageShopify = (function () {
 
     init: function () {
       const _this = this;
+      try {
+        wishlist_items = JSON.parse(localStorage.getItem("milano__wishlist-items"));
+      } catch (e) {
+        wishlist_items = null;
+      }
       if (wishlistDiv) {
         const div_no_product = wishlistDiv.querySelector(
           ".wishlist-no-product-js"
@@ -98,4 +102,9 @@ var WishlistPageShopify = (function () {
     },
   };
 })();
-WishlistPageShopify.initWishlistItems();
+// cliente logada: espera juntar os favoritos da conta antes de montar a página
+if (window.ffWishlist && window.ffWishlist.pending) {
+  document.addEventListener("ff:wishlist:synced", () => WishlistPageShopify.initWishlistItems(), { once: true });
+} else {
+  WishlistPageShopify.initWishlistItems();
+}

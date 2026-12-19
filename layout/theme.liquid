@@ -247,6 +247,25 @@
     <script src="{{ 'quick-add-sizes.js' | asset_url }}" defer="defer"></script>
     {{ 'oasis.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'oasis.js' | asset_url }}" defer="defer"></script>
+    {%- comment -%} Favoritos ligados à conta (ConvertriaCRM). A chave fica no metafield da loja, fora do código do tema. {%- endcomment -%}
+    {%- liquid
+      assign ff_wl_secret = shop.metafields.convertria.wishlist_secret.value
+      assign ff_wl_signature = ''
+      if customer and ff_wl_secret != blank
+        assign ff_wl_customer_id = customer.id | append: ''
+        assign ff_wl_signature = ff_wl_customer_id | hmac_sha256: ff_wl_secret
+      endif
+    -%}
+    <script>
+      window.ffWishlist = {
+        api: "https://www.mewtda.com.br/widget/wishlist/sync",
+        shop: "fernandafarah",
+        customerId: {% if customer %}"{{ customer.id }}"{% else %}null{% endif %},
+        signature: {{ ff_wl_signature | json }},
+        pending: {% if customer and ff_wl_signature != '' %}true{% else %}false{% endif %}
+      };
+    </script>
+    <script src="{{ 'ff-wishlist.js' | asset_url }}" defer="defer"></script>
   </body>
   <style>
     @media (min-width: 768px) {

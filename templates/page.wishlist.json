@@ -68,8 +68,8 @@
       "settings": {
         "section_width": "fluid_container",
         "color_scheme": "",
-        "heading": "Recently Viewed",
-        "description": "Explore your recently viewed items, blending quality and style for a refined living experience.",
+        "heading": "Vistos recentemente",
+        "description": "",
         "header_size": "medium",
         "header_alignment": "center",
         "items_to_show": 5,

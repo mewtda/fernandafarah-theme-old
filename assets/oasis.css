@@ -503,6 +503,8 @@ quick-add-sizes.qas--inline .qas__size[disabled] { opacity: .55; text-decoration
 .product-item__button-wishlist:hover { color: var(--oa-text) !important; }
 .product-item__button-wishlist.active { color: var(--oa-brown) !important; }
 .product-item__button-wishlist.active svg path { fill: currentColor; }
+/* o path do ícone fica dentro do <use> (shadow DOM): o CSS acima não chega nele, a variável chega */
+.product-item__button-wishlist.active, .product-item__button-wishlist.added { --ff-wishlist-fill: currentColor; }
 
 /* 5) chip de tamanho: carregando / adicionado */
 quick-add-sizes.qas--inline .qas__size { position: relative; transition: background .2s, color .2s; }
