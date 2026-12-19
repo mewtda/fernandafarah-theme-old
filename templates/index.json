@@ -146,13 +146,13 @@
       "type": "oasis-products",
       "settings": {
         "layout": "spotlight",
-        "collection": "vestidos-1",
+        "collection": "moletom",
         "limit": 8,
         "columns": 4,
         "title": "",
         "text": "",
         "side_left": "PERFECT",
-        "side_right": "DRESS",
+        "side_right": "MOLETOM",
         "button_label": "",
         "padding_top": 40,
         "padding_bottom": 40
