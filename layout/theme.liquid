@@ -259,6 +259,7 @@
     <script>
       window.ffWishlist = {
         api: "https://www.mewtda.com.br/widget/wishlist/sync",
+        eventApi: "https://www.mewtda.com.br/widget/wishlist/event",
         shop: "fernandafarah",
         customerId: {% if customer %}"{{ customer.id }}"{% else %}null{% endif %},
         signature: {{ ff_wl_signature | json }},

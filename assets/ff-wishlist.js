@@ -1,25 +1,28 @@
 /*
- * Favoritos (bandeirinha dos cards) ligados à conta da cliente.
- * O tema guarda a lista no navegador (localStorage "milano__wishlist-items"). Com a cliente logada, este script
- * sincroniza a lista com o ConvertriaCRM, para ela reencontrar os favoritos em outro aparelho:
- *  - ao carregar: junta o que está no navegador com o que está salvo na conta (merge) e atualiza a tela;
- *  - a cada favoritar/desfavoritar: a lista do navegador passa a ser a salva (replace).
+ * Favoritos (bandeirinha dos cards) com o ConvertriaCRM.
+ * O tema guarda a lista no navegador (localStorage "milano__wishlist-items"). Este script:
+ *  - registra cada favoritar/desfavoritar (de qualquer visitante, com um id aleatório do navegador) para o
+ *    relatório de Favoritos;
+ *  - com a cliente logada, sincroniza a lista com a conta dela, para reencontrar os favoritos em outro aparelho:
+ *    ao carregar junta navegador + conta (merge); a cada mudança, a lista do navegador passa a ser a salva (replace).
  * Ao sair da conta, os favoritos dela saem deste navegador.
  */
 (() => {
   const KEY = "milano__wishlist-items";
   const OWNER = "ff_wishlist_owner";
+  const VISITOR = "ff_wishlist_visitor";
   const cfg = window.ffWishlist || {};
   const rawSet = Storage.prototype.setItem;
 
-  const read = () => {
+  const parse = (value) => {
     try {
-      const ids = JSON.parse(localStorage.getItem(KEY));
+      const ids = JSON.parse(value);
       return Array.isArray(ids) ? ids.map(String) : [];
     } catch (_) {
       return [];
     }
   };
+  const read = () => parse(localStorage.getItem(KEY));
   const write = (ids) => rawSet.call(localStorage, KEY, JSON.stringify(ids));
   const done = () => {
     cfg.pending = false;
@@ -31,6 +34,39 @@
       button.classList.toggle("active", ids.includes(button.dataset.productId));
     });
     if (window.wishlistHeader) window.wishlistHeader.init();
+  };
+  const post = (url, body) =>
+    fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ shop: cfg.shop, customer_id: cfg.customerId, signature: cfg.signature, ...body }),
+      keepalive: true,
+    });
+
+  let visitor = localStorage.getItem(VISITOR);
+  if (!visitor) {
+    visitor = Math.random().toString(36).slice(2) + Date.now().toString(36);
+    rawSet.call(localStorage, VISITOR, visitor);
+  }
+
+  // qualquer gravação da lista pelo tema (card, página de favoritos, mini carrinho): registra o que entrou e saiu
+  // e, logada, leva a lista para a conta
+  let synced = false;
+  let timer;
+  Storage.prototype.setItem = function (key, value) {
+    const before = this === localStorage && key === KEY ? read() : null;
+    rawSet.call(this, key, value);
+    if (!before) return;
+
+    const after = read();
+    if (cfg.eventApi) {
+      after.filter((id) => !before.includes(id)).forEach((id) => post(cfg.eventApi, { kind: "add", product_id: id, visitor_id: visitor }).catch(() => {}));
+      before.filter((id) => !after.includes(id)).forEach((id) => post(cfg.eventApi, { kind: "remove", product_id: id, visitor_id: visitor }).catch(() => {}));
+    }
+    if (synced) {
+      clearTimeout(timer);
+      timer = setTimeout(() => post(cfg.api, { mode: "replace", ids: read() }).catch(() => {}), 300);
+    }
   };
 
   if (!cfg.customerId) {
@@ -44,28 +80,10 @@
   }
   if (!cfg.signature || !cfg.api) return done();
 
-  const send = (mode, ids) =>
-    fetch(cfg.api, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ shop: cfg.shop, customer_id: cfg.customerId, signature: cfg.signature, mode, ids }),
-      keepalive: true,
-    }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`wishlist ${r.status}`))));
-
-  // qualquer gravação da lista pelo tema (card, página de favoritos, mini carrinho) vai para a conta
-  let synced = false;
-  let timer;
-  Storage.prototype.setItem = function (key, value) {
-    rawSet.call(this, key, value);
-    if (synced && this === localStorage && key === KEY) {
-      clearTimeout(timer);
-      timer = setTimeout(() => send("replace", read()).catch(() => {}), 300);
-    }
-  };
-
   // mesmo dono neste navegador: a conta manda (pode ter mudado em outro aparelho); senão, junta as duas
   const sameOwner = localStorage.getItem(OWNER) === String(cfg.customerId);
-  send("merge", sameOwner ? [] : read())
+  post(cfg.api, { mode: "merge", ids: sameOwner ? [] : read() })
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`wishlist ${r.status}`))))
     .then(({ ids }) => {
       write(ids.map(String));
       rawSet.call(localStorage, OWNER, String(cfg.customerId));
