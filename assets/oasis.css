@@ -396,8 +396,9 @@ quick-add-sizes.qas--inline .qas__size[disabled] { opacity: .55; text-decoration
 /* =========================================================
    MOBILE — revisão
    ========================================================= */
-/* contador do favoritos some (Oasis mostra só o da sacola) */
+/* contador dos favoritos: igual ao da sacola, só aparece com algum produto favoritado (ff-wishlist.js põe .has-items) */
 .wishlist-count { display: none !important; }
+.wishlist-count.has-items { display: inline-flex !important; }
 
 /* rodapé: summary como título; acordeão no mobile */
 .oa-footer__acc > summary { list-style: none; cursor: default; }

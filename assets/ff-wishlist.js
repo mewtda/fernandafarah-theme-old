@@ -28,12 +28,21 @@
     cfg.pending = false;
     document.dispatchEvent(new CustomEvent("ff:wishlist:synced", { detail: { ids: read() } }));
   };
+  // número na bandeirinha do topo (mesma bolinha da sacola); some quando não há favoritos
+  const updateCount = () => {
+    const count = read().length;
+    document.querySelectorAll(".wishlist-count").forEach((el) => {
+      el.textContent = count;
+      el.classList.toggle("has-items", count > 0);
+    });
+  };
   const refresh = () => {
     const ids = read();
     document.querySelectorAll("button-wishlist[data-product-id]").forEach((button) => {
       button.classList.toggle("active", ids.includes(button.dataset.productId));
     });
     if (window.wishlistHeader) window.wishlistHeader.init();
+    updateCount();
   };
   const post = (url, body) =>
     fetch(url, {
@@ -59,6 +68,7 @@
     if (!before) return;
 
     const after = read();
+    updateCount();
     if (cfg.eventApi) {
       after.filter((id) => !before.includes(id)).forEach((id) => post(cfg.eventApi, { kind: "add", product_id: id, visitor_id: visitor }).catch(() => {}));
       before.filter((id) => !after.includes(id)).forEach((id) => post(cfg.eventApi, { kind: "remove", product_id: id, visitor_id: visitor }).catch(() => {}));
@@ -68,6 +78,9 @@
       timer = setTimeout(() => post(cfg.api, { mode: "replace", ids: read() }).catch(() => {}), 300);
     }
   };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", updateCount);
+  else updateCount();
 
   if (!cfg.customerId) {
     // saiu da conta: os favoritos eram dela, não ficam para quem usar o navegador depois
