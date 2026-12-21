@@ -612,6 +612,7 @@ oa-card-video[data-dup] { display: none !important; }
 
 /* Produto: tamanho indisponível bem visível (o risco padrão #ddd sumia no fundo cinza) */
 variant-radios-detail .product-form__input input.option-disabled + .product__item-option {
+  pointer-events: auto; /* dá para escolher o tamanho esgotado: o botão vira "Fora de estoque" e aparece o avise-me */
   color: #b5b5b5;
   background-color: #f4f4f4;
   border-color: #e2e2e2;
