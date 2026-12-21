@@ -271,8 +271,9 @@
       Avise-me (ConvertriaCRM, De volta ao estoque): botão abaixo do form do produto quando a variante está esgotada.
       Token em Configurações do tema > ConvertriaCRM. Com "só nos produtos marcados" ligado no app, vale o metafield mewtda.avise_me.
     {%- endcomment -%}
-    {%- if request.page_type == 'product' and settings.convertria_avise_me_token != blank -%}
-      <script src="https://www.mewtda.com.br/widget/back_in_stock.js" data-token="{{ settings.convertria_avise_me_token | strip | escape }}" data-avise-me="{{ product.metafields.mewtda.avise_me.value | default: false }}" async></script>
+    {%- assign ff_avise_token = settings.convertria_avise_me_token | strip | default: 'pcWBn45JTYzw1JBeRmm2XdSQ' -%}
+    {%- if request.page_type == 'product' -%}
+      <script src="https://www.mewtda.com.br/widget/back_in_stock.js" data-token="{{ ff_avise_token | escape }}" data-avise-me="{{ product.metafields.mewtda.avise_me.value | default: false }}" async></script>
     {%- endif -%}
   </body>
   <style>

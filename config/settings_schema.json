@@ -1764,7 +1764,8 @@
       {
         "type": "text",
         "id": "convertria_avise_me_token",
-        "label": "Token do avise-me"
+        "label": "Token do avise-me",
+        "info": "Em branco usa o token atual da Fernanda Farah."
       }
     ]
   }
