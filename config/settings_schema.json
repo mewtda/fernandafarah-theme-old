@@ -1753,5 +1753,19 @@
         "label": "t:settings_schema.terms_conditions.settings.page_terms_conditions.label"
       }
     ]
+  },
+  {
+    "name": "ConvertriaCRM",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Avise-me: botão nos produtos esgotados. O token está no ConvertriaCRM, em De volta ao estoque > Instalação (data-token do script)."
+      },
+      {
+        "type": "text",
+        "id": "convertria_avise_me_token",
+        "label": "Token do avise-me"
+      }
+    ]
   }
 ]
