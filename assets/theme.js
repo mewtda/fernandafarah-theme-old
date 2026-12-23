@@ -1039,9 +1039,17 @@ var BlsSearchShopify = (function () {
       });
     },
 
+    // Na página de resultados existem dois campos de busca; o que vale aqui é o do topo.
+    getInput: function () {
+      return (
+        document.querySelector('#search_mini_form input[type="search"]') ||
+        document.querySelector('input[type="search"]')
+      );
+    },
+
     setupEventListeners: function () {
-      const input = document.querySelector('input[type="search"]');
-      const form = document.querySelector('form.search');
+      const input = this.getInput();
+      const form = input?.closest('form');
       if (!input || !form) return;
       form.addEventListener('submit', this.onFormSubmit.bind(this));
       input.addEventListener(
@@ -1064,7 +1072,7 @@ var BlsSearchShopify = (function () {
     },
 
     getQuery: function () {
-      return document.querySelector('input[type="search"]').value.trim();
+      return this.getInput().value.trim();
     },
 
     onChange: function () {
@@ -1146,8 +1154,7 @@ var BlsSearchShopify = (function () {
 
       activeElement.setAttribute('aria-selected', true);
       if (selectedElement) selectedElement.setAttribute('aria-selected', false);
-      document
-        .querySelector('input[type="search"]')
+      this.getInput()
         .setAttribute('aria-activedescendant', activeElement.id);
     },
 
@@ -1241,15 +1248,14 @@ var BlsSearchShopify = (function () {
     },
 
     open: function () {
-      document
-        .querySelector('input[type="search"]')
+      this.getInput()
         .setAttribute('aria-expanded', true);
       this.isOpen = true;
     },
 
     close: function (clearSearchTerm = false) {
       if (clearSearchTerm) {
-        document.querySelector('input[type="search"]').value = '';
+        this.getInput().value = '';
         document
           .querySelector('#predictive-search')
           .classList.remove('results');
@@ -1271,11 +1277,9 @@ var BlsSearchShopify = (function () {
       }
       const selected = document.querySelector('[aria-selected="true"]');
       if (selected) selected.setAttribute('aria-selected', false);
-      document
-        .querySelector('input[type="search"]')
+      this.getInput()
         .setAttribute('aria-activedescendant', '');
-      document
-        .querySelector('input[type="search"]')
+      this.getInput()
         .setAttribute('aria-expanded', false);
       this.resultsMaxHeight = false;
       document

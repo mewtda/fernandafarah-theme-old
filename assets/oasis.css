@@ -667,3 +667,10 @@ html.open-search .video-floating-container, html.open-drawer .video-floating-con
 html.open-sidebar .video-floating-container {
   opacity: 0 !important; pointer-events: none !important;
 }
+
+/* Gaveta de busca: nome comprido quebra em até 2 linhas em vez de vazar do painel */
+.search_type_drawer .product-item__information { flex: 1; min-width: 0; }
+.search_type_drawer .product-item__name {
+  display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2 !important;
+  white-space: normal;
+}
