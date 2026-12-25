@@ -918,11 +918,11 @@ header-search #search-form .search__button {
 /* Message */
 .message-info,
 .warning {
-  color: #907341;
-  --color-link: #907341;
-  --btn-link-color: #907341;
-  border: 1px solid #e9d7b8;
-  background: #faf0df;
+  color: #000;
+  --color-link: #000;
+  --btn-link-color: #000;
+  border: 1px solid #000;
+  background: #fff;
   padding: 1.5rem 2rem;
   font-weight: var(--subheading_weight, 500);
   border-radius: 5px;

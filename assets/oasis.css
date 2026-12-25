@@ -1,12 +1,11 @@
 /* =========================================================
    OASIS LOOK — estilos das seções oasis-*
-   Fonte Jost, texto #3D3629, acento marrom #5C4838
+   Fonte Jost, texto e acento pretos
    ========================================================= */
 :root {
-  --oa-text: #3d3629;
+  --oa-text: #000;
   --oa-black: #000;
-  --oa-brown: #5c4838;
-  --oa-brown-dark: #3d3629;
+  --oa-accent: #000;
   --oa-grey: #a1a1a1;
   --oa-light: #e8e8e8;
   --oa-font: 'Jost', var(--font-body-family, sans-serif);
@@ -168,6 +167,12 @@
 .oa-footer ul { list-style: none; padding: 0; margin: 0; }
 .oa-footer li { margin-bottom: 6px; }
 .oa-footer a:hover { opacity: .6; }
+.oa-footer__sub > summary { list-style: none; cursor: pointer; }
+.oa-footer__sub > summary::-webkit-details-marker { display: none; }
+.oa-footer__sub > summary::after { content: '+'; margin-left: 6px; font-weight: 300; }
+.oa-footer__sub[open] > summary::after { content: '−'; }
+.oa-footer__sub > summary:hover { opacity: .6; }
+.oa-footer .oa-footer__sub ul { padding: 6px 0 4px 12px; }
 .oa-footer__contact li { display: flex; gap: 10px; align-items: flex-start; }
 .oa-footer__contact svg { width: 14px; height: 14px; flex: none; margin-top: 2px; }
 .oa-footer__news form { display: flex; border-bottom: 1px solid #000; max-width: 320px; }
@@ -502,7 +507,7 @@ quick-add-sizes.qas--inline .qas__size[disabled] { opacity: .55; text-decoration
 
 /* 4) favoritos: estado ativo visível */
 .product-item__button-wishlist:hover { color: var(--oa-text) !important; }
-.product-item__button-wishlist.active { color: var(--oa-brown) !important; }
+.product-item__button-wishlist.active { color: var(--oa-accent) !important; }
 .product-item__button-wishlist.active svg path { fill: currentColor; }
 /* o path do ícone fica dentro do <use> (shadow DOM): o CSS acima não chega nele, a variável chega */
 .product-item__button-wishlist.active, .product-item__button-wishlist.added { --ff-wishlist-fill: currentColor; }

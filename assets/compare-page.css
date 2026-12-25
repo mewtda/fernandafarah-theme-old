@@ -22,7 +22,7 @@
   color: #14854e;
 }
 .compare-row-availability .unavailable {
-  color: #907341;
+  color: #000;
 }
 .compare-table .product__badges {
   flex-direction: column;
