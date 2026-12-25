@@ -207,7 +207,7 @@
             "collections": [
               "blusas-2",
               "vestidos-1",
-              "calcas-copia",
+              "conjuntos",
               "jaquetas",
               "calcas",
               "novidades"
@@ -380,7 +380,7 @@
         "collection_JGEQk4": {
           "type": "collection",
           "settings": {
-            "collection": "calcas-copia",
+            "collection": "conjuntos",
             "collection_image": "shopify://shop_images/IMG_1062_8f35b453-574d-441d-beca-ad08fe676c0d.jpg",
             "collection_title": "",
             "subtitle": ""
@@ -426,7 +426,7 @@
         "collection_r7aTxN": {
           "type": "collection",
           "settings": {
-            "collection": "calcas-copia",
+            "collection": "conjuntos",
             "collection_title": ""
           }
         },
