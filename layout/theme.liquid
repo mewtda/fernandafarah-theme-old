@@ -19,6 +19,22 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="">
     <link rel="canonical" href="{{ canonical_url }}">
+    {%- liquid
+      # fora do Google: coleções internas, páginas sem conteúdo e blog sem posts
+      assign ff_noindex = false
+      if request.page_type == 'collection'
+        if collection.handle == 'catalogo-meta' or collection.handle == 'regular'
+          assign ff_noindex = true
+        endif
+      elsif request.page_type == 'page' and template.suffix == blank and page.content == blank
+        assign ff_noindex = true
+      elsif request.page_type == 'blog' and blog.articles_count == 0
+        assign ff_noindex = true
+      endif
+    -%}
+    {%- if ff_noindex %}
+    <meta name="robots" content="noindex,follow">
+    {%- endif %}
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
     {%- endif -%}
