@@ -1,1 +1,152 @@
-{"sections":{"heading":{"type":"page-heading","blocks":{"heading_B3DXTc":{"type":"heading","settings":{"page_title":"Categorias","header_size":"default"}},"description_tLPCVn":{"type":"description","settings":{"description":""}}},"block_order":["heading_B3DXTc","description_tLPCVn"],"settings":{"section_width":"fluid_container","color_scheme":"","alignment":"center","overlay_opacity":0,"height":"adapt","padding_top":67,"padding_bottom":0}},"main":{"type":"main-list-collections","blocks":{"collection_GawBmm":{"type":"collection","settings":{"collection":"novidades","collection_title":""}},"collection_k6UJWD":{"type":"collection","settings":{"collection":"reveillon-27","collection_title":""}},"collection_qirikr":{"type":"collection","settings":{"collection":"mais-vendidos","collection_title":""}},"collection_dHMiiC":{"type":"collection","settings":{"collection":"vestidos-1","collection_title":""}},"collection_Kk8pDP":{"type":"collection","settings":{"collection":"calcas-copia","collection_title":""}},"collection_HLUY4E":{"type":"collection","settings":{"collection":"moletom","collection_title":""}},"collection_Dh49Wa":{"type":"collection","settings":{"collection":"blusas-2","collection_title":""}},"collection_qag64J":{"type":"collection","settings":{"collection":"jaquetas","collection_title":""}},"collection_Lb3mRX":{"type":"collection","settings":{"collection":"blusas-copia","collection_title":""}},"collection_ACrmpU":{"type":"collection","settings":{"collection":"saias-1","collection_title":""}},"collection_pip9Fw":{"type":"collection","settings":{"collection":"alfaiataria","collection_title":""}},"collection_zpFtkQ":{"type":"collection","settings":{"collection":"sale","collection_title":""}}},"block_order":["collection_GawBmm","collection_k6UJWD","collection_qirikr","collection_dHMiiC","collection_Kk8pDP","collection_HLUY4E","collection_Dh49Wa","collection_qag64J","collection_Lb3mRX","collection_ACrmpU","collection_pip9Fw","collection_zpFtkQ"],"settings":{"section_width":"fluid_container","color_scheme":"","type":"selected","sort_collections":"alphabetical","image_ratio":"adapt","show_product_count":false,"design":"default","text_alignment":"center","font_size":16,"items_to_show":12,"items_per_row":4,"column_gap":30,"pagination":"load_more_button","button_show_more":"Ver tudo","padding_top":0,"padding_bottom":0}}},"order":["heading","main"]}
+{
+  "sections": {
+    "heading": {
+      "type": "page-heading",
+      "blocks": {
+        "heading_B3DXTc": {
+          "type": "heading",
+          "settings": {
+            "page_title": "Categorias",
+            "header_size": "default"
+          }
+        },
+        "description_tLPCVn": {
+          "type": "description",
+          "settings": {
+            "description": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_B3DXTc",
+        "description_tLPCVn"
+      ],
+      "settings": {
+        "section_width": "fluid_container",
+        "color_scheme": "",
+        "alignment": "center",
+        "overlay_opacity": 0,
+        "height": "adapt",
+        "padding_top": 67,
+        "padding_bottom": 0
+      }
+    },
+    "main": {
+      "type": "oasis-categories",
+      "blocks": {
+        "cat_1": {
+          "type": "category",
+          "settings": {
+            "collection": "novidades",
+            "image": "shopify://shop_images/b0d7f4b7f342d51eb5042ca4be4964bc.jpg",
+            "title": "Novidades"
+          }
+        },
+        "cat_2": {
+          "type": "category",
+          "settings": {
+            "collection": "reveillon-27",
+            "image": "shopify://shop_images/IMG_3795.jpg",
+            "title": "Réveillon 27"
+          }
+        },
+        "cat_3": {
+          "type": "category",
+          "settings": {
+            "collection": "mais-vendidos",
+            "image": "shopify://shop_images/FF_143696_d1361182-95a2-4727-bec0-b75778ac4749.jpg",
+            "title": ""
+          }
+        },
+        "cat_4": {
+          "type": "category",
+          "settings": {
+            "collection": "vestidos-1",
+            "title": ""
+          }
+        },
+        "cat_5": {
+          "type": "category",
+          "settings": {
+            "collection": "calcas-copia",
+            "title": ""
+          }
+        },
+        "cat_6": {
+          "type": "category",
+          "settings": {
+            "collection": "moletom",
+            "image": "shopify://shop_images/IMG_6586.jpg",
+            "title": ""
+          }
+        },
+        "cat_7": {
+          "type": "category",
+          "settings": {
+            "collection": "blusas-2",
+            "title": ""
+          }
+        },
+        "cat_8": {
+          "type": "category",
+          "settings": {
+            "collection": "jaquetas",
+            "image": "shopify://shop_images/RMC_3024.jpg",
+            "title": ""
+          }
+        },
+        "cat_9": {
+          "type": "category",
+          "settings": {
+            "collection": "blusas-copia",
+            "image": "shopify://shop_images/IMG_6395.jpg",
+            "title": ""
+          }
+        },
+        "cat_10": {
+          "type": "category",
+          "settings": {
+            "collection": "saias-1",
+            "image": "shopify://shop_images/176B43F8-FF7B-412E-9D05-AEC8322C6DDB.jpg",
+            "title": ""
+          }
+        },
+        "cat_11": {
+          "type": "category",
+          "settings": {
+            "collection": "alfaiataria",
+            "image": "shopify://shop_images/IMG_6070.jpg",
+            "title": ""
+          }
+        },
+        "cat_12": {
+          "type": "category",
+          "settings": {
+            "collection": "sale",
+            "image": "shopify://shop_images/IMG_9101.jpg",
+            "title": ""
+          }
+        }
+      },
+      "block_order": [
+        "cat_1",
+        "cat_2",
+        "cat_3",
+        "cat_4",
+        "cat_5",
+        "cat_6",
+        "cat_7",
+        "cat_8",
+        "cat_9",
+        "cat_10",
+        "cat_11",
+        "cat_12"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "heading",
+    "main"
+  ]
+}

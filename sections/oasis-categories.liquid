@@ -1,0 +1,38 @@
+{%- comment -%} OASIS — página de categorias: cartões do mesmo tamanho, foto ambientada e nome sobre a foto {%- endcomment -%}
+<div class="oa oa-cats">
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign b = block.settings
+      assign image = b.image | default: b.collection.featured_image
+      assign title = b.title | default: b.collection.title
+    -%}
+    {%- if b.collection != blank -%}
+      <a class="oa-cats__item" href="{{ b.collection.url }}" {{ block.shopify_attributes }}>
+        {%- if image != blank -%}
+          {%- if forloop.index <= 4 -%}{%- assign img_loading = 'eager' -%}{%- else -%}{%- assign img_loading = 'lazy' -%}{%- endif -%}
+          {{ image | image_url: width: 1200 | image_tag: loading: img_loading, alt: title, widths: '300, 450, 600, 900, 1200', sizes: '(max-width: 767px) 50vw, 25vw' }}
+        {%- endif -%}
+        <span class="oa-cats__name">{{ title }}</span>
+      </a>
+    {%- endif -%}
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "Oasis · Categorias",
+  "class": "section",
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Categoria",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Coleção" },
+        { "type": "image_picker", "id": "image", "label": "Foto", "info": "Desktop e mobile: vertical 3:4, pelo menos 900 x 1200 px, de preferência ambientada (sem fundo branco). Se vazia, usa a foto da coleção." },
+        { "type": "text", "id": "title", "label": "Nome", "info": "Se vazio, usa o nome da coleção." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Oasis · Categorias" }]
+}
+{% endschema %}

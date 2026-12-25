@@ -679,3 +679,17 @@ html.open-sidebar .video-floating-container {
   display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2 !important;
   white-space: normal;
 }
+
+/* ---------------- Página de categorias (/collections) ---------------- */
+.oa-cats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 40px var(--oa-gutter) 0; }
+.oa-cats__item { position: relative; display: block; aspect-ratio: 3/4; overflow: hidden; background: #f3f3f3; }
+.oa-cats__item img { object-position: center 20%; transition: transform 1.4s ease; }
+.oa-cats__item::after { content: ''; position: absolute; inset: 50% 0 0; background: linear-gradient(to top, rgba(0,0,0,.6), rgba(0,0,0,0)); pointer-events: none; }
+.oa .oa-cats__name, .oa-cats__name { position: absolute; left: 12px; right: 12px; bottom: 24px; z-index: 1; color: #fff; text-align: center; font-size: 16px; font-weight: 400; letter-spacing: .2em; line-height: 1.3; text-transform: uppercase; }
+.oa-cats__item:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+@media (hover: hover) { .oa-cats__item:hover img { transform: scale(1.04); } }
+@media (max-width: 767px) {
+  .oa-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding-top: 24px; }
+  .oa-cats__name { font-size: 12px; letter-spacing: .14em; bottom: 16px; left: 8px; right: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .oa-cats__item img { transition: none; } }
