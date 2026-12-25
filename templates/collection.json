@@ -33,6 +33,7 @@
         "heading_fntt9G",
         "description_FAmcR8"
       ],
+      "disabled": true,
       "settings": {
         "section_width": "fluid_container",
         "color_scheme": "",
@@ -42,11 +43,11 @@
         "height": "adapt",
         "padding_top": 14,
         "padding_bottom": 0
-      },
-      "disabled": true
+      }
     },
     "subcollection": {
       "type": "subcollection-list",
+      "disabled": true,
       "settings": {
         "section_width": "fluid_container",
         "color_scheme": "default",
@@ -77,8 +78,7 @@
         "items_per_row_mobile": 2,
         "padding_top": 0,
         "padding_bottom": 0
-      },
-      "disabled": true
+      }
     },
     "main": {
       "type": "main-collection-product",
@@ -151,6 +151,7 @@
         "collection_mUcLWJ",
         "collection_mWFKEy"
       ],
+      "disabled": true,
       "name": "t:sections.collection-tab.name",
       "settings": {
         "section_width": "fluid_container",
@@ -180,8 +181,7 @@
         "padding_top": 25,
         "padding_bottom": 0,
         "reset_spacing": false
-      },
-      "disabled": true
+      }
     },
     "oasis_head": {
       "type": "oasis-collection-banner",

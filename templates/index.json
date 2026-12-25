@@ -56,27 +56,27 @@
         "l1": {
           "type": "look",
           "settings": {
-            "image": "shopify://shop_images/reveillon27-look1.jpg",
             "product": "vestido-em-renda-com-peca-dourada",
             "media_index": 1,
+            "image": "shopify://shop_images/reveillon27-look1.jpg",
             "link": ""
           }
         },
         "l2": {
           "type": "look",
           "settings": {
-            "image": "shopify://shop_images/reveillon27-look2.jpg",
             "product": "vestido-em-renda-com-peca-dourada",
             "media_index": 5,
+            "image": "shopify://shop_images/reveillon27-look2.jpg",
             "link": ""
           }
         },
         "l3": {
           "type": "look",
           "settings": {
-            "image": "shopify://shop_images/reveillon27-look3.jpg",
             "product": "vestido-longo-em-malha-frente-unica-pala-drapeada",
             "media_index": 1,
+            "image": "shopify://shop_images/reveillon27-look3.jpg",
             "link": "",
             "show_logo": true
           }
@@ -84,9 +84,9 @@
         "l4": {
           "type": "look",
           "settings": {
-            "image": "shopify://shop_images/reveillon27-look4.jpg",
             "product": "vestido-longo-em-malha-frente-unica-pala-drapeada",
             "media_index": 1,
+            "image": "shopify://shop_images/reveillon27-look4.jpg",
             "link": ""
           }
         }
@@ -98,16 +98,16 @@
         "l4"
       ],
       "settings": {
+        "feature_product": "vestido-em-malha-fria-com-fio-dourado-no-pescoco-e-decote-das-costas",
+        "feature_variant": "68564307771701",
+        "feature_label": "SHOP NOW",
+        "feature_use_video": true,
+        "feature_logo": false,
+        "video": "shopify://files/videos/reveillon27-video.mp4",
         "title": "RÉVEILLON 27",
         "text": "Uma coleção pensada para a última noite do ano: rendas e transparências, feitas para atravessar a virada com leveza e sofisticação.",
         "link_label": "",
-        "link": "",
-        "feature_product": "vestido-em-malha-fria-com-fio-dourado-no-pescoco-e-decote-das-costas",
-        "feature_variant": "68564307771701",
-        "video": "shopify://files/videos/reveillon27-video.mp4",
-        "feature_label": "SHOP NOW",
-        "feature_use_video": true,
-        "feature_logo": false
+        "link": ""
       }
     },
     "highlight": {
