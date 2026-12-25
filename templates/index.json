@@ -209,7 +209,7 @@
               "vestidos-1",
               "calcas-copia",
               "jaquetas",
-              "blusas-copia",
+              "calcas",
               "novidades"
             ],
             "custom_image_2": "shopify://shop_images/IMG_7289.jpg",
@@ -440,7 +440,7 @@
         "collection_FUAzK4": {
           "type": "collection",
           "settings": {
-            "collection": "blusas-copia",
+            "collection": "calcas",
             "collection_title": ""
           }
         },
